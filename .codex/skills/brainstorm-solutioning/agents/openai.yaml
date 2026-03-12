@@ -1,0 +1,4 @@
+interface:
+  display_name: "Brainstorm Solutioning"
+  short_description: "Facilitate solution brainstorming and decisions"
+  default_prompt: "Run a structured brainstorm, compare options, and document decisions."

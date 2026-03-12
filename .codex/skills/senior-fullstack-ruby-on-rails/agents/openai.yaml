@@ -1,0 +1,4 @@
+interface:
+  display_name: "Senior FullStack RoR"
+  short_description: "Senior RoR coding with RSpec, TDD, ADR"
+  default_prompt: "Build and review Ruby on Rails applications with strict test and documentation discipline."

@@ -1,0 +1,66 @@
+---
+name: project-documentation
+description: Create and maintain project documentation artifacts for engineering teams. Use when the user asks to document architecture decisions in ADR format, capture implementation decisions for new or existing code, or generate/update UML documentation (class, sequence, component, package, deployment) from a codebase.
+---
+
+# Project Documentation
+
+Create two documentation outputs:
+1. ADR records for architectural/technical decisions.
+2. UML diagrams for implemented code.
+
+## Workflow
+
+1. Inspect repository structure and detect architecture boundaries.
+2. Identify decisions that are explicit or implicit in code/configuration.
+3. Produce ADR artifacts using `references/adr-template-jeff-tyree.md`.
+4. Produce UML artifacts using `references/uml-format.md`.
+5. Return links to created/updated files and list assumptions.
+
+## ADR Instructions
+
+Use ADR for each substantial decision:
+- architecture style and decomposition
+- data storage or migration strategy
+- API integration approach
+- reliability, security, scalability, observability tradeoffs
+- major framework/library adoption
+
+Create one ADR file per decision in `docs/adr/`.
+Use file naming: `YYYY-MM-DD-short-decision-name.md`.
+Keep status explicit: `pending`, `decided`, or `approved`.
+Fill all sections from the template, including alternatives and implications.
+Map every ADR to related requirements and impacted artifacts.
+
+If the repository already has ADRs, preserve existing style and numbering.
+
+## UML Instructions
+
+Generate UML from actual code behavior, not guessed architecture.
+Default notation: PlantUML text files (`.puml`) in `docs/uml/`.
+If the project already uses Mermaid, keep Mermaid format instead of PlantUML.
+
+Choose diagram types by need:
+- Class diagram: domain model and inheritance/composition.
+- Sequence diagram: key runtime flows (request lifecycle, async jobs, integrations).
+- Component diagram: modules/services and dependencies.
+- Package diagram: bounded contexts and layer boundaries.
+- Deployment diagram: runtime nodes, containers, external systems (if infra is present).
+
+For each diagram:
+- Add a short "Scope" line before the UML block.
+- Keep only meaningful entities and relations.
+- Use stable names from code (packages, classes, services, queues, topics, endpoints).
+- Avoid decorative nodes and redundant arrows.
+
+## Output Rules
+
+Prefer incremental updates over full rewrites.
+Add or update an index file when useful:
+- `docs/adr/README.md` with ADR list and status.
+- `docs/uml/README.md` with diagram list and intent.
+
+Always report:
+- what files were created/updated
+- which decisions were captured
+- what assumptions or unresolved questions remain
