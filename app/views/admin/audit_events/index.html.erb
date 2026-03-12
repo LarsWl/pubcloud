@@ -1,0 +1,29 @@
+<h1>Audit events</h1>
+
+<p>
+  <%= link_to "Invitations", admin_invitations_path %> |
+  <%= link_to "Dashboard", root_path %>
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>When</th>
+      <th>Action</th>
+      <th>Actor</th>
+      <th>Target</th>
+      <th>Metadata</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @audit_events.each do |event| %>
+      <tr>
+        <td><%= event.created_at %></td>
+        <td><%= event.action %></td>
+        <td><%= event.actor&.email || "system" %></td>
+        <td><%= event.auditable_type ? "#{event.auditable_type}##{event.auditable_id}" : "-" %></td>
+        <td><%= event.metadata.to_json %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

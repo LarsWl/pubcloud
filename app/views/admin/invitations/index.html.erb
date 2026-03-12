@@ -1,0 +1,30 @@
+<h1>Invitations</h1>
+
+<p>
+  <%= link_to "Create invite", new_admin_invitation_path %> |
+  <%= link_to "Audit logs", admin_audit_events_path %> |
+  <%= link_to "Dashboard", root_path %>
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Email</th>
+      <th>Role</th>
+      <th>Status</th>
+      <th>Expires</th>
+      <th>Created</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @invitations.each do |invitation| %>
+      <tr>
+        <td><%= invitation.email %></td>
+        <td><%= invitation.global_role %></td>
+        <td><%= invitation.active? ? "active" : (invitation.accepted? ? "accepted" : "expired") %></td>
+        <td><%= invitation.expires_at %></td>
+        <td><%= invitation.created_at %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

@@ -1,0 +1,37 @@
+@startuml
+title MVP Domain Model
+
+hide methods
+hide stereotypes
+
+class User {
+  id : bigint
+  email : string
+  encrypted_password : string
+  global_role : integer
+}
+
+class Invitation {
+  id : bigint
+  email : string
+  token_digest : string
+  expires_at : datetime
+  accepted_at : datetime
+  global_role : integer
+  invited_by_id : bigint
+}
+
+class AuditEvent {
+  id : bigint
+  action : string
+  actor_id : bigint
+  auditable_type : string
+  auditable_id : bigint
+  metadata : jsonb
+}
+
+User "1" -- "0..*" Invitation : invited_by
+User "1" -- "0..*" AuditEvent : actor
+Invitation "1" -- "0..*" AuditEvent : auditable
+
+@enduml

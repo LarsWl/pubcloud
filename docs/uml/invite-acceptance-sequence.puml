@@ -1,0 +1,29 @@
+@startuml
+title Invite Acceptance Sequence
+
+actor InvitedUser
+participant "InvitationsController" as Controller
+participant "Invitations::Accept" as AcceptService
+database "PostgreSQL" as DB
+participant "Devise" as DeviseAuth
+
+InvitedUser -> Controller: POST /invite/:token\npassword + confirmation
+Controller -> AcceptService: call(token, password, password_confirmation)
+AcceptService -> DB: find Invitation by token_digest
+DB --> AcceptService: Invitation | nil
+
+alt Invitation missing or inactive
+  AcceptService --> Controller: Result(success=false, errors)
+  Controller --> InvitedUser: 422 + form with error
+else Invitation active
+  AcceptService -> DB: transaction begin
+  AcceptService -> DB: create User(email, role)
+  AcceptService -> DB: update Invitation(accepted_at)
+  AcceptService -> DB: create AuditEvent("invitation.accepted")
+  AcceptService -> DB: transaction commit
+  AcceptService --> Controller: Result(success=true, user)
+  Controller -> DeviseAuth: sign_in(user)
+  Controller --> InvitedUser: redirect /
+end
+
+@enduml

@@ -37,6 +37,8 @@ The current baseline is defined by these ADRs:
 - `docs/adr/2026-03-12-005-rails-active-storage-and-acl-metadata.md`
 - `docs/adr/2026-03-12-006-windows-network-drive-via-webdav-compatibility.md`
 - `docs/adr/2026-03-13-001-server-side-torrent-ingestion-to-shared-storage.md`
+- `docs/adr/2026-03-13-002-origin-connectivity-via-tailscale-between-vps-and-mac.md`
+- `docs/adr/2026-03-13-003-mvp-access-model-and-invite-only-onboarding.md`
 
 In practice this means:
 
@@ -46,8 +48,10 @@ In practice this means:
 - Jellyfin owns media indexing and playback.
 - Transcoding is available as a fallback, but the media library should be optimized for `Direct Play` when practical.
 - Public exposure happens through HTTPS reverse proxy entry points such as `cloud.<domain>` and `media.<domain>`.
+- Origin connectivity between public VPS and home Mac uses `Tailscale`.
 - `WebDAV` is a compatibility path for Windows network-drive access, not the main ingestion workflow.
 - Torrent-based media ingestion should happen server-side near the shared disk, controlled remotely from Windows if needed.
+- Account onboarding is `invite-only`, files are private by default, and sharing uses explicit grants or expiring signed links.
 
 ## Development Priorities
 

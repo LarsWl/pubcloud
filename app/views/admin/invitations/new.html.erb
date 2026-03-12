@@ -1,0 +1,21 @@
+<h1>New invitation</h1>
+
+<p>
+  <%= link_to "Back to invitations", admin_invitations_path %>
+</p>
+
+<%= form_with model: @invitation, url: admin_invitations_path do |f| %>
+  <div>
+    <%= f.label :email %><br>
+    <%= f.email_field :email, required: true %>
+  </div>
+
+  <div>
+    <%= f.label :global_role, "Role" %><br>
+    <%= f.select :global_role, User.global_roles.keys.map { |role| [role, role] }, selected: "user" %>
+  </div>
+
+  <div>
+    <%= f.submit "Create invite" %>
+  </div>
+<% end %>

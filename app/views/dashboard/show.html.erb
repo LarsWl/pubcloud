@@ -1,0 +1,9 @@
+<h1>Pubcloud</h1>
+
+<p>Signed in as <strong><%= current_user.email %></strong> (<%= current_user.global_role %>).</p>
+
+<p>
+  <%= link_to "Admin invitations", admin_invitations_path if current_user.admin? %>
+  <%= " | " if current_user.admin? %>
+  <%= link_to "Admin logs", admin_audit_events_path if current_user.admin? %>
+</p>

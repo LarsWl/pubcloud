@@ -12,8 +12,9 @@ This directory captures the initial architectural baseline for the personal clou
 | 2026-03-12-006 | 2026-03-12 | decided | [Windows network drive compatibility through WebDAV](./2026-03-12-006-windows-network-drive-via-webdav-compatibility.md) |
 | 2026-03-13-001 | 2026-03-13 | decided | [Server-side torrent ingestion to shared storage](./2026-03-13-001-server-side-torrent-ingestion-to-shared-storage.md) |
 | 2026-03-13-002 | 2026-03-13 | decided | [Origin connectivity via Tailscale between VPS and Mac](./2026-03-13-002-origin-connectivity-via-tailscale-between-vps-and-mac.md) |
+| 2026-03-13-003 | 2026-03-13 | decided | [MVP access model with invite-only onboarding, signed links, and retention rules](./2026-03-13-003-mvp-access-model-and-invite-only-onboarding.md) |
 
 ## Notes
 
-- These ADRs describe the target starting architecture before application code exists.
-- UML documentation is intentionally deferred until there is implemented code to document.
+- These ADRs define and evolve the project architecture baseline.
+- Implemented code diagrams are tracked in `docs/uml/`.
