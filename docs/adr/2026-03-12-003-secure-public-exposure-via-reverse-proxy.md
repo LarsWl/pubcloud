@@ -59,6 +59,7 @@ Position 2 is the best balance for this use case. It offers the convenience need
 - [2026-03-12-005-rails-active-storage-and-acl-metadata.md](./2026-03-12-005-rails-active-storage-and-acl-metadata.md)
 - [2026-03-12-002-mixed-deployment-docker-for-rails-native-jellyfin.md](./2026-03-12-002-mixed-deployment-docker-for-rails-native-jellyfin.md)
 - [2026-03-12-006-windows-network-drive-via-webdav-compatibility.md](./2026-03-12-006-windows-network-drive-via-webdav-compatibility.md)
+- [2026-03-13-002-origin-connectivity-via-tailscale-between-vps-and-mac.md](./2026-03-13-002-origin-connectivity-via-tailscale-between-vps-and-mac.md)
 
 ## Related Requirements
 - Access to the personal cloud through the internet

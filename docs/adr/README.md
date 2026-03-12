@@ -11,6 +11,7 @@ This directory captures the initial architectural baseline for the personal clou
 | 2026-03-12-005 | 2026-03-12 | decided | [Rails Active Storage with application-level ACLs](./2026-03-12-005-rails-active-storage-and-acl-metadata.md) |
 | 2026-03-12-006 | 2026-03-12 | decided | [Windows network drive compatibility through WebDAV](./2026-03-12-006-windows-network-drive-via-webdav-compatibility.md) |
 | 2026-03-13-001 | 2026-03-13 | decided | [Server-side torrent ingestion to shared storage](./2026-03-13-001-server-side-torrent-ingestion-to-shared-storage.md) |
+| 2026-03-13-002 | 2026-03-13 | decided | [Origin connectivity via Tailscale between VPS and Mac](./2026-03-13-002-origin-connectivity-via-tailscale-between-vps-and-mac.md) |
 
 ## Notes
 
