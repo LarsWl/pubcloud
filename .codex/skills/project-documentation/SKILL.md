@@ -27,12 +27,14 @@ Use ADR for each substantial decision:
 - major framework/library adoption
 
 Create one ADR file per decision in `docs/adr/`.
-Use file naming: `YYYY-MM-DD-short-decision-name.md`.
+Use file naming: `YYYY-MM-DD-NNN-short-decision-name.md`.
+`NNN` is the zero-padded sequence for that specific date, starting at `001`.
+When adding ADRs on a date that already has decisions, continue that day's numbering instead of renumbering prior dates.
 Keep status explicit: `pending`, `decided`, or `approved`.
 Fill all sections from the template, including alternatives and implications.
 Map every ADR to related requirements and impacted artifacts.
 
-If the repository already has ADRs, preserve existing style and numbering.
+If the repository already has ADRs, preserve existing style and numbering, including the `YYYY-MM-DD-NNN` convention.
 
 ## UML Instructions
 
