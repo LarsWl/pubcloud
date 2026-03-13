@@ -1,0 +1,14 @@
+# Implementation Notes Index
+
+This directory stores implementation-focused notes for delivered slices.
+
+## Documents
+
+- [2026-03-13-rails-bootstrap-and-invite-flow.md](./2026-03-13-rails-bootstrap-and-invite-flow.md)
+- [2026-03-13-file-domain-and-acl-models.md](./2026-03-13-file-domain-and-acl-models.md)
+
+## Usage
+
+- Use these notes for implementation context and historical delivery details.
+- Use `docs/adr/README.md` for architecture decisions.
+- Use `docs/uml/README.md` for structural and flow diagrams.

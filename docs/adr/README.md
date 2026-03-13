@@ -13,6 +13,9 @@ This directory captures the initial architectural baseline for the personal clou
 | 2026-03-13-001 | 2026-03-13 | decided | [Server-side torrent ingestion to shared storage](./2026-03-13-001-server-side-torrent-ingestion-to-shared-storage.md) |
 | 2026-03-13-002 | 2026-03-13 | decided | [Origin connectivity via Tailscale between VPS and Mac](./2026-03-13-002-origin-connectivity-via-tailscale-between-vps-and-mac.md) |
 | 2026-03-13-003 | 2026-03-13 | decided | [MVP access model with invite-only onboarding, signed links, and retention rules](./2026-03-13-003-mvp-access-model-and-invite-only-onboarding.md) |
+| 2026-03-13-004 | 2026-03-13 | superseded | [REST-first API contract and deferred S3 compatibility](./2026-03-13-004-rest-first-api-contract-and-defer-s3-compatibility.md) |
+| 2026-03-14-001 | 2026-03-14 | decided | [HTML-first interface strategy for MVP with deferred full REST API implementation](./2026-03-14-001-html-first-interface-and-defer-rest-api-implementation.md) |
+| 2026-03-14-002 | 2026-03-14 | decided | [Feature-oriented Stimulus structure and internal UI endpoint template for HTML-first MVP](./2026-03-14-002-html-first-stimulus-structure-and-ui-endpoints-template.md) |
 
 ## Notes
 
