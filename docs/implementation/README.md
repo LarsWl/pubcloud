@@ -6,6 +6,7 @@ This directory stores implementation-focused notes for delivered slices.
 
 - [2026-03-13-rails-bootstrap-and-invite-flow.md](./2026-03-13-rails-bootstrap-and-invite-flow.md)
 - [2026-03-13-file-domain-and-acl-models.md](./2026-03-13-file-domain-and-acl-models.md)
+- [2026-03-14-file-list-mockups.md](./2026-03-14-file-list-mockups.md)
 
 ## Usage
 

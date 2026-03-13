@@ -1,0 +1,169 @@
+<% content_for :title, "Files • Pubcloud" %>
+
+<% content_for :app_shell do %>
+  <div class="files-page">
+    <header class="files-top-bar">
+      <div class="files-brand">PubCloud</div>
+
+      <nav class="files-global-nav" aria-label="Primary">
+        <%= link_to "Dashboard", root_path, class: "files-nav-link" %>
+        <%= link_to "Files", files_path, class: "files-nav-link is-active", aria: { current: "page" } %>
+        <span class="files-nav-link is-disabled">Shared</span>
+        <% if current_user.admin? %>
+          <%= link_to "Admin", admin_invitations_path, class: "files-nav-link" %>
+        <% else %>
+          <span class="files-nav-link is-disabled">Admin</span>
+        <% end %>
+      </nav>
+
+      <div class="files-top-tools">
+        <button type="button" class="files-search-pill" disabled>Search files...</button>
+        <div class="files-session">
+          <span class="files-session-label">Signed in as <strong><%= current_user.email %></strong></span>
+          <%= button_to "Sign out", destroy_user_session_path, method: :delete, class: "files-sign-out-button" %>
+        </div>
+      </div>
+    </header>
+
+    <% if notice.present? || alert.present? %>
+      <div class="files-flashes" aria-live="polite">
+        <% if notice.present? %>
+          <p class="files-flash files-flash-notice"><%= notice %></p>
+        <% end %>
+        <% if alert.present? %>
+          <p class="files-flash files-flash-alert"><%= alert %></p>
+        <% end %>
+      </div>
+    <% end %>
+
+    <input type="checkbox" id="files-mobile-drawer-toggle" class="files-toggle" hidden>
+    <input type="checkbox" id="files-mobile-actions-toggle" class="files-toggle" hidden>
+
+    <div class="files-layout <%= "is-selected-state" if @selected_state %>">
+      <aside class="files-sidebar" aria-label="Folders">
+        <p class="files-sidebar-title">Folders</p>
+        <ul class="files-tree" role="tree" aria-label="Folder tree">
+          <% @folder_tree.each do |node| %>
+            <% node_classes = [ "files-tree-item", "depth-#{node[:depth]}" ] %>
+            <% node_classes << "is-active" if node[:active] %>
+            <% node_classes << "is-forbidden" if node[:forbidden] %>
+            <li role="treeitem" aria-selected="<%= node[:active] ? "true" : "false" %>">
+              <span class="<%= node_classes.join(" ") %>"><%= node[:label] %></span>
+            </li>
+          <% end %>
+        </ul>
+      </aside>
+
+      <section class="files-content" aria-label="Files list">
+        <header class="files-content-header">
+          <p class="files-breadcrumbs"><%= @breadcrumbs.join(" / ") %></p>
+          <h1><%= @breadcrumbs.last %></h1>
+          <label for="files-mobile-drawer-toggle" class="files-mobile-folder-button">Folders</label>
+          <div class="files-content-actions">
+            <button type="button" class="files-button files-button-muted" disabled>New folder</button>
+            <button type="button" class="files-button files-button-primary" disabled>Upload</button>
+          </div>
+        </header>
+
+        <% if @forbidden_state %>
+          <section class="files-state-panel is-forbidden" aria-label="Forbidden folder">
+            <div class="files-state-icon">!</div>
+            <h2>Access denied</h2>
+            <p>You do not have permission to open this folder.</p>
+            <p>Ask the owner to update access policy.</p>
+            <div class="files-state-actions">
+              <%= link_to "Go back", files_path, class: "files-button files-button-danger-ghost" %>
+              <button type="button" class="files-button files-button-danger" disabled>Request access</button>
+            </div>
+          </section>
+        <% else %>
+          <% if @selected_state %>
+            <div class="files-selection-bar" aria-live="polite">
+              <p><%= @selected_card_ids.size %> items selected</p>
+              <div class="files-selection-actions">
+                <button type="button" disabled>Download</button>
+                <button type="button" disabled>Move</button>
+                <button type="button" disabled>Remove</button>
+              </div>
+            </div>
+          <% end %>
+
+          <div class="files-grid">
+            <% @cards.each do |card| %>
+              <% selected_index = @selected_card_ids.index(card[:id]) %>
+              <% card_classes = [ "files-card", "is-#{card[:kind]}" ] %>
+              <% card_classes << "is-selected" if selected_index %>
+              <article class="<%= card_classes.join(" ") %>">
+                <div class="files-card-icon" aria-hidden="true"></div>
+                <% if selected_index %>
+                  <span class="files-selection-badge"><%= selected_index + 1 %></span>
+                <% end %>
+                <h3><%= card[:name] %></h3>
+                <p><%= card[:meta] %></p>
+                <label for="files-mobile-actions-toggle" class="files-mobile-action-trigger">
+                  Actions
+                </label>
+              </article>
+            <% end %>
+          </div>
+        <% end %>
+      </section>
+
+      <% if @selected_state && @details_card.present? %>
+        <aside class="files-details-panel" aria-label="Selected file details">
+          <h2>Details</h2>
+          <div class="files-details-preview"></div>
+          <h3><%= @details_card[:name] %></h3>
+          <p>Type: <%= @details_card[:content_type] %></p>
+          <p>Size: <%= @details_card[:meta] %></p>
+          <p>Modified: <%= @details_card[:modified_on] %></p>
+          <button type="button" class="files-button files-button-primary" disabled>Share</button>
+        </aside>
+      <% end %>
+    </div>
+
+    <div class="files-mobile-drawer-backdrop" aria-hidden="true">
+      <aside class="files-mobile-drawer" aria-label="Mobile folders drawer">
+        <h2>Folders</h2>
+        <p>Choose location</p>
+        <ul class="files-tree">
+          <% @folder_tree.each do |node| %>
+            <% node_classes = [ "files-tree-item", "depth-#{node[:depth]}" ] %>
+            <% node_classes << "is-active" if node[:active] %>
+            <% node_classes << "is-forbidden" if node[:forbidden] %>
+            <li><span class="<%= node_classes.join(" ") %>"><%= node[:label] %></span></li>
+          <% end %>
+        </ul>
+        <label for="files-mobile-drawer-toggle" class="files-drawer-close">Close drawer</label>
+      </aside>
+      <label for="files-mobile-drawer-toggle" class="files-backdrop-close" aria-label="Close folder drawer"></label>
+    </div>
+
+    <div class="files-mobile-actions-backdrop" aria-hidden="true">
+      <section class="files-mobile-action-sheet" aria-label="File actions">
+        <div class="files-action-sheet-handle"></div>
+        <% if @details_card.present? %>
+          <h2><%= @details_card[:name] %></h2>
+          <p><%= @details_card[:meta] %></p>
+        <% end %>
+        <button type="button" class="files-sheet-button" disabled>Open preview</button>
+        <button type="button" class="files-sheet-button" disabled>Download</button>
+        <button type="button" class="files-sheet-button" disabled>Create share link</button>
+        <button type="button" class="files-sheet-button is-danger" disabled>Remove</button>
+        <label for="files-mobile-actions-toggle" class="files-sheet-close">Close</label>
+      </section>
+      <label for="files-mobile-actions-toggle" class="files-backdrop-close" aria-label="Close file actions"></label>
+    </div>
+
+    <nav class="files-mobile-bottom-tabs" aria-label="Mobile sections">
+      <%= link_to "Dashboard", root_path, class: "files-mobile-tab" %>
+      <%= link_to "Files", files_path, class: "files-mobile-tab is-active", aria: { current: "page" } %>
+      <span class="files-mobile-tab">Shared</span>
+      <% if current_user.admin? %>
+        <%= link_to "Admin", admin_invitations_path, class: "files-mobile-tab" %>
+      <% else %>
+        <span class="files-mobile-tab">Admin</span>
+      <% end %>
+    </nav>
+  </div>
+<% end %>

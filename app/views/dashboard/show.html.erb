@@ -2,8 +2,10 @@
 
 <p>Signed in as <strong><%= current_user.email %></strong> (<%= current_user.global_role %>).</p>
 
-<p>
-  <%= link_to "Admin invitations", admin_invitations_path if current_user.admin? %>
-  <%= " | " if current_user.admin? %>
-  <%= link_to "Admin logs", admin_audit_events_path if current_user.admin? %>
-</p>
+<% dashboard_links = [link_to("Files", files_path)] %>
+<% if current_user.admin? %>
+  <% dashboard_links << link_to("Admin invitations", admin_invitations_path) %>
+  <% dashboard_links << link_to("Admin logs", admin_audit_events_path) %>
+<% end %>
+
+<p><%= safe_join(dashboard_links, " | ") %></p>

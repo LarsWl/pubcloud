@@ -17,20 +17,24 @@
   </head>
 
   <body>
-    <% if notice.present? %>
-      <p class="notice"><%= notice %></p>
-    <% end %>
-    <% if alert.present? %>
-      <p class="alert"><%= alert %></p>
-    <% end %>
+    <% if content_for?(:app_shell) %>
+      <%= yield :app_shell %>
+    <% else %>
+      <% if notice.present? %>
+        <p class="notice"><%= notice %></p>
+      <% end %>
+      <% if alert.present? %>
+        <p class="alert"><%= alert %></p>
+      <% end %>
 
-    <% if user_signed_in? %>
-      <p>
-        Signed in as <%= current_user.email %> |
-        <%= button_to "Sign out", destroy_user_session_path, method: :delete %>
-      </p>
-    <% end %>
+      <% if user_signed_in? %>
+        <p>
+          Signed in as <%= current_user.email %> |
+          <%= button_to "Sign out", destroy_user_session_path, method: :delete %>
+        </p>
+      <% end %>
 
-    <%= yield %>
+      <%= yield %>
+    <% end %>
   </body>
 </html>
