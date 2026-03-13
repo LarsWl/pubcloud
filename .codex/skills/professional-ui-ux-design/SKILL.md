@@ -1,6 +1,6 @@
 ---
 name: professional-ui-ux-design
-description: Design production-grade UI/UX for web applications with formal, implementation-ready artifacts. Use when deciding visual direction, navigation, page composition, interaction patterns, or component behavior, especially when the result must be documented through ADR + Mermaid flows + Penpot wireframes + design tokens + Lookbook specs.
+description: Design production-grade UI/UX for web applications with formal, implementation-ready artifacts. Use when deciding visual direction, navigation, page composition, interaction patterns, or component behavior, especially when the result must be documented through ADR + Mermaid flows + SVG wireframes + design tokens + Lookbook specs.
 ---
 
 # Professional UI/UX Design
@@ -11,10 +11,10 @@ Deliver high-quality interface decisions that are clear, testable, and easy to i
 
 Use this artifact stack as the default:
 - ADR for design decisions and trade-offs
-- Mermaid for information architecture and interaction flows
-- Penpot for wireframes and visual exploration
-- design tokens for color/spacing/typography contract
-- Lookbook for Rails component states and behavior
+- Mermaid + SVG for information architecture and interaction flows
+- SVG wireframes for visual exploration, with import-ready files in repo
+- design tokens docs + SVG swatches for color/spacing/typography contract
+- Lookbook component specs + SVG state boards for Rails component behavior
 
 ## Repository Placement
 
@@ -23,9 +23,31 @@ Store design artifacts in `docs/design/` and keep links to decision records in `
 Use this structure by default:
 - `docs/design/README.md` as index of design decisions and assets
 - `docs/design/flows/` for Mermaid navigation and interaction flows
-- `docs/design/wireframes/` for Penpot board links and exported snapshots
+- `docs/design/wireframes/` for SVG wireframe packages and exported snapshots
 - `docs/design/tokens/` for semantic token specs
 - `docs/design/components/` for Lookbook-oriented component behavior notes
+
+## SVG-First Packaging Standard (Mandatory)
+
+For each folder in `docs/design/` (`flows`, `wireframes`, `tokens`, `components`) enforce:
+
+1. Root-level latest package:
+- one `*-latest.md` file that describes the current accepted version
+- one or more `*-latest-*.svg` files with the visual artifact for that version
+
+2. Decision packages:
+- each decision is stored as a pair: decision description (`.md`) + decision visuals (`.svg`)
+- no decision may be documented as markdown-only
+
+3. Artifact completeness:
+- `flows`: Mermaid source + exported SVG snapshots
+- `wireframes`: screen descriptions + import-ready SVG screens
+- `tokens`: token specs + SVG palette/scale boards
+- `components`: behavior specs + SVG state/variant boards
+
+4. Index discipline:
+- each folder `README.md` must list latest package files and decision files
+- `docs/design/README.md` must link to all latest package files
 
 ## Workflow
 
@@ -37,15 +59,16 @@ Use this structure by default:
 6. Recommend one option and define guardrails, risks, and fallback path.
 7. Produce formal artifacts and handoff notes in `docs/design/`.
 8. Sync decision links between `docs/design/` and `docs/adr/`.
+9. Validate SVG-first packaging before final handoff.
 
 ## Mandatory Artifacts
 
 For each meaningful design decision, produce or update these artifacts:
 1. ADR entry with selected option and rejected alternatives (`docs/adr/`).
-2. Mermaid flow(s) for navigation and key user journeys (`docs/design/flows/`).
-3. Penpot board plan with links/exports (`docs/design/wireframes/`).
-4. Design token spec with semantic names and usage rules (`docs/design/tokens/`).
-5. Lookbook component spec for states, variants, and edge cases (`docs/design/components/`).
+2. Flow decision package in `docs/design/flows/`: `.md` description + `.svg` diagram artifacts.
+3. Wireframe decision package in `docs/design/wireframes/`: `.md` description + import-ready `.svg` screens.
+4. Token decision package in `docs/design/tokens/`: `.md` spec + `.svg` palette/scale artifacts.
+5. Component decision package in `docs/design/components/`: `.md` behavior spec + `.svg` state artifacts.
 
 Use templates in `references/design-artifacts.md`.
 
@@ -78,5 +101,6 @@ Always return:
 3. Trade-off summary
 4. Recommended decision
 5. Risks and mitigations
-6. Artifact checklist with file paths created/updated
-7. Assumptions and open questions
+6. Artifact checklist with file paths created/updated (`.md` and `.svg`)
+7. SVG-first compliance check per folder (`flows`, `wireframes`, `tokens`, `components`)
+8. Assumptions and open questions

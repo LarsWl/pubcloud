@@ -17,7 +17,8 @@ Create documentation outputs:
 3. Produce ADR artifacts using `references/adr-template-jeff-tyree.md`.
 4. Produce UML artifacts using `references/uml-format.md`.
 5. Produce or update design artifacts in `docs/design/` when interface decisions are involved.
-6. Return links to created/updated files and list assumptions.
+6. Enforce SVG-first packaging for `docs/design/{flows,wireframes,tokens,components}`.
+7. Return links to created/updated files and list assumptions.
 
 ## ADR Instructions
 
@@ -64,9 +65,15 @@ When the change includes UX/UI decisions, document them in `docs/design/` with e
 Use this structure by default:
 - `docs/design/README.md` as index and decision map
 - `docs/design/flows/` for navigation and user flows (Mermaid)
-- `docs/design/wireframes/` for Penpot board links and exported snapshots
+- `docs/design/wireframes/` for SVG wireframe packages and exported snapshots
 - `docs/design/tokens/` for semantic design token specifications
 - `docs/design/components/` for component behavior and Lookbook mapping notes
+
+Enforce this packaging contract for each folder (`flows`, `wireframes`, `tokens`, `components`):
+- include a root-level `*-latest.md` file
+- include one or more root-level `*-latest-*.svg` files for the current accepted version
+- for each decision, include markdown description + at least one SVG artifact
+- do not leave decision records as markdown-only entries
 
 Prefer incremental updates and keep artifact names descriptive and stable.
 
@@ -81,4 +88,5 @@ Add or update an index file when useful:
 Always report:
 - what files were created/updated
 - which decisions were captured
+- SVG packaging compliance status across `docs/design/{flows,wireframes,tokens,components}`
 - what assumptions or unresolved questions remain

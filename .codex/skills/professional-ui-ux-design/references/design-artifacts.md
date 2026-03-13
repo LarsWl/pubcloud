@@ -5,50 +5,52 @@ Use this checklist to keep design output formal and implementation-ready.
 ## 1) ADR (decision record)
 
 Minimum sections:
-- Issue
+- Problem/Issue
 - Decision
-- Assumptions
-- Constraints
-- Options/positions
-- Argument
-- Implications
-- Related artifacts
+- Context and constraints
+- Considered options
+- Rationale
+- Consequences and risks
+- Related artifacts and links
 
 ## 2) Mermaid flows
 
 At minimum:
-- global navigation map
-- primary user flow (browse -> open -> share/download)
+- system or information architecture map
+- one or more critical user journeys
+- exception/edge flows when behavior differs
+- exported SVG snapshots of accepted flow variants
 
-Example skeleton:
+For each flow artifact include:
+- scope
+- start and end states
+- key transitions
+- linked ADR/reference
 
-```mermaid
-flowchart LR
-  A[Dashboard] --> B[Files]
-  B --> C[Folder]
-  C --> D[File Preview]
-  D --> E[Share]
-```
-
-## 3) Penpot board plan
+## 3) SVG wireframe package
 
 Prepare frames for:
-- Desktop: app shell, file grid, folder view, details panel
-- Mobile: top bar, tabs, folder drawer, file actions
-- States: empty, loading, error, permission denied
+- key pages/views for the current scope
+- relevant form factors (for example desktop/mobile) when applicable
+- operational states (for example loading/empty/error/forbidden) as applicable
+- interaction-heavy states (selection, overlays, confirmations) when applicable
+
+Output requirement:
+- export import-ready SVG files and keep them in `docs/design/wireframes/`
 
 ## 4) Design tokens
 
 Define at least:
-- color tokens (surface/text/border/accent)
-- spacing scale
-- type scale
-- radius/shadow/motion basics
+- semantic color tokens
+- typography tokens
+- spacing and sizing tokens
+- shape/elevation/motion tokens as needed
+- SVG token boards (palette, scales, and references)
 
 Use semantic naming and mapping notes:
 - token name
 - value
-- usage
+- intent/usage
 - component examples
 
 ## 5) Lookbook component spec
@@ -59,3 +61,11 @@ For each key component document:
 - states (default/hover/focus/disabled/error)
 - accessibility notes
 - data/content constraints
+- include SVG state boards for key variants and transitions
+
+## 6) Packaging rule (mandatory)
+
+For each folder in `docs/design/{flows,wireframes,tokens,components}`:
+- Keep current accepted design in root as `*-latest.md` and `*-latest-*.svg`.
+- For each decision, store `.md` description plus `.svg` artifacts.
+- Do not create markdown-only decisions without visual artifacts.
