@@ -1,13 +1,14 @@
 ---
 name: project-documentation
-description: Create and maintain project documentation artifacts for engineering teams. Use when the user asks to document architecture decisions in ADR format, capture implementation decisions for new or existing code, or generate/update UML documentation (class, sequence, component, package, deployment) from a codebase.
+description: Create and maintain project documentation artifacts for engineering teams. Use when the user asks to document architecture decisions in ADR format, capture implementation decisions for new or existing code, generate/update UML documentation (class, sequence, component, package, deployment), or formalize UI/UX design documentation in docs/design/.
 ---
 
 # Project Documentation
 
-Create two documentation outputs:
+Create documentation outputs:
 1. ADR records for architectural/technical decisions.
 2. UML diagrams for implemented code.
+3. Design documentation artifacts in `docs/design/` for UI/UX decisions.
 
 ## Workflow
 
@@ -15,7 +16,8 @@ Create two documentation outputs:
 2. Identify decisions that are explicit or implicit in code/configuration.
 3. Produce ADR artifacts using `references/adr-template-jeff-tyree.md`.
 4. Produce UML artifacts using `references/uml-format.md`.
-5. Return links to created/updated files and list assumptions.
+5. Produce or update design artifacts in `docs/design/` when interface decisions are involved.
+6. Return links to created/updated files and list assumptions.
 
 ## ADR Instructions
 
@@ -55,12 +57,26 @@ For each diagram:
 - Use stable names from code (packages, classes, services, queues, topics, endpoints).
 - Avoid decorative nodes and redundant arrows.
 
+## Design Documentation Instructions
+
+When the change includes UX/UI decisions, document them in `docs/design/` with explicit links to ADRs.
+
+Use this structure by default:
+- `docs/design/README.md` as index and decision map
+- `docs/design/flows/` for navigation and user flows (Mermaid)
+- `docs/design/wireframes/` for Penpot board links and exported snapshots
+- `docs/design/tokens/` for semantic design token specifications
+- `docs/design/components/` for component behavior and Lookbook mapping notes
+
+Prefer incremental updates and keep artifact names descriptive and stable.
+
 ## Output Rules
 
 Prefer incremental updates over full rewrites.
 Add or update an index file when useful:
 - `docs/adr/README.md` with ADR list and status.
 - `docs/uml/README.md` with diagram list and intent.
+- `docs/design/README.md` with design artifact list and linked ADRs.
 
 Always report:
 - what files were created/updated
