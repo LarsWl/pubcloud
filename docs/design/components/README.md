@@ -10,3 +10,17 @@ Document for each component:
 - accessibility notes
 - content/data constraints
 - related Lookbook preview path
+- SVG state artifacts for key variants
+
+## Packaging Standard
+
+- Keep root-level latest files: `components-latest.md` and `components-latest-*.svg`.
+- For each component decision, store a `.md` behavior description and one or more `.svg` state artifacts.
+- Do not merge new component decisions without paired SVG visual states.
+
+## Current Artifacts
+
+- [components-latest.md](./components-latest.md) - latest accepted component package description
+- [components-latest-states.svg](./components-latest-states.svg) - latest component state board
+- [mvp-file-browser-components.md](./mvp-file-browser-components.md) - behavior and state specs for MVP navigation and file browsing components
+- [mvp-file-browser-components.svg](./mvp-file-browser-components.svg) - SVG artifact for MVP component decision

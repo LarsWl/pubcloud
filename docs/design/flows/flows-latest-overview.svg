@@ -1,0 +1,52 @@
+<svg width="1200" height="360" viewBox="0 0 1200 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .bg { fill: #f5f7fb; }
+      .panel { fill: #ffffff; stroke: #d8e0ec; }
+      .text { fill: #1f2937; font-family: Nunito, 'Noto Sans', sans-serif; }
+      .sub { fill: #52607a; font-family: Nunito, 'Noto Sans', sans-serif; }
+      .line { stroke: #2563eb; stroke-width: 2; }
+      .dot { fill: #2563eb; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1200" height="360"/>
+
+  <rect class="panel" x="40" y="60" width="220" height="90" rx="12"/>
+  <text class="text" x="72" y="98" font-size="18" font-weight="700">Dashboard</text>
+  <text class="sub" x="72" y="123" font-size="12">Global section</text>
+
+  <rect class="panel" x="320" y="60" width="220" height="90" rx="12"/>
+  <text class="text" x="392" y="98" font-size="18" font-weight="700">Files</text>
+  <text class="sub" x="354" y="123" font-size="12">Top bar active section</text>
+
+  <rect class="panel" x="600" y="60" width="220" height="90" rx="12"/>
+  <text class="text" x="632" y="98" font-size="18" font-weight="700">Folder Tree</text>
+  <text class="sub" x="632" y="123" font-size="12">Context navigation</text>
+
+  <rect class="panel" x="880" y="60" width="220" height="90" rx="12"/>
+  <text class="text" x="936" y="98" font-size="18" font-weight="700">File Grid</text>
+  <text class="sub" x="918" y="123" font-size="12">Browse and open files</text>
+
+  <line class="line" x1="260" y1="105" x2="320" y2="105"/>
+  <circle class="dot" cx="320" cy="105" r="4"/>
+  <line class="line" x1="540" y1="105" x2="600" y2="105"/>
+  <circle class="dot" cx="600" cy="105" r="4"/>
+  <line class="line" x1="820" y1="105" x2="880" y2="105"/>
+  <circle class="dot" cx="880" cy="105" r="4"/>
+
+  <rect class="panel" x="320" y="210" width="220" height="90" rx="12"/>
+  <text class="text" x="362" y="248" font-size="18" font-weight="700">Bottom Tabs</text>
+  <text class="sub" x="356" y="273" font-size="12">Mobile global nav</text>
+
+  <rect class="panel" x="600" y="210" width="220" height="90" rx="12"/>
+  <text class="text" x="634" y="248" font-size="18" font-weight="700">Folder Drawer</text>
+  <text class="sub" x="645" y="273" font-size="12">Mobile tree</text>
+
+  <line class="line" x1="430" y1="150" x2="430" y2="210"/>
+  <circle class="dot" cx="430" cy="210" r="4"/>
+  <line class="line" x1="710" y1="150" x2="710" y2="210"/>
+  <circle class="dot" cx="710" cy="210" r="4"/>
+
+  <text class="sub" x="40" y="334" font-size="12">Latest flow snapshot: MVP file browser navigation model</text>
+</svg>

@@ -1,0 +1,55 @@
+<svg width="1200" height="640" viewBox="0 0 1200 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .bg { fill: #f5f7fb; }
+      .panel { fill: #ffffff; stroke: #d8e0ec; }
+      .title { fill: #1f2937; font-family: Nunito, 'Noto Sans', sans-serif; font-weight: 700; }
+      .text { fill: #1f2937; font-family: Nunito, 'Noto Sans', sans-serif; }
+      .sub { fill: #52607a; font-family: Nunito, 'Noto Sans', sans-serif; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1200" height="640"/>
+  <text class="title" x="32" y="40" font-size="24">Tokens Latest: MVP File Browser</text>
+
+  <rect class="panel" x="24" y="64" width="1152" height="236" rx="14"/>
+  <text class="title" x="44" y="96" font-size="18">Color Tokens</text>
+
+  <rect x="44" y="116" width="112" height="68" rx="10" fill="#f5f7fb" stroke="#d8e0ec"/>
+  <text class="text" x="44" y="202" font-size="12">surface-app</text>
+  <rect x="176" y="116" width="112" height="68" rx="10" fill="#ffffff" stroke="#d8e0ec"/>
+  <text class="text" x="176" y="202" font-size="12">surface-panel</text>
+  <rect x="308" y="116" width="112" height="68" rx="10" fill="#eef2f8" stroke="#d8e0ec"/>
+  <text class="text" x="308" y="202" font-size="12">surface-muted</text>
+  <rect x="440" y="116" width="112" height="68" rx="10" fill="#2563eb"/>
+  <text class="text" x="440" y="202" font-size="12">accent-primary</text>
+  <rect x="572" y="116" width="112" height="68" rx="10" fill="#dbeafe" stroke="#d8e0ec"/>
+  <text class="text" x="572" y="202" font-size="12">accent-soft</text>
+  <rect x="704" y="116" width="112" height="68" rx="10" fill="#15803d"/>
+  <text class="text" x="704" y="202" font-size="12">feedback-success</text>
+  <rect x="836" y="116" width="112" height="68" rx="10" fill="#b45309"/>
+  <text class="text" x="836" y="202" font-size="12">feedback-warning</text>
+  <rect x="968" y="116" width="112" height="68" rx="10" fill="#b91c1c"/>
+  <text class="text" x="968" y="202" font-size="12">feedback-danger</text>
+
+  <rect class="panel" x="24" y="320" width="560" height="292" rx="14"/>
+  <text class="title" x="44" y="352" font-size="18">Type Scale</text>
+  <text class="text" x="44" y="386" font-size="20" font-weight="700">20px semibold: Folder Title</text>
+  <text class="text" x="44" y="418" font-size="16" font-weight="600">16px semibold: File Name</text>
+  <text class="text" x="44" y="446" font-size="14" font-weight="500">14px medium: Tree Item</text>
+  <text class="text" x="44" y="470" font-size="12" font-weight="400">12px regular: Metadata</text>
+
+  <rect class="panel" x="616" y="320" width="560" height="292" rx="14"/>
+  <text class="title" x="636" y="352" font-size="18">Spacing and Radius</text>
+  <text class="sub" x="636" y="380" font-size="12">space-1 4px, space-2 8px, space-3 12px, space-4 16px, space-5 24px, space-6 32px</text>
+  <rect x="636" y="404" width="40" height="40" rx="6" fill="#eef2f8" stroke="#d8e0ec"/>
+  <rect x="688" y="398" width="52" height="52" rx="10" fill="#eef2f8" stroke="#d8e0ec"/>
+  <rect x="752" y="392" width="64" height="64" rx="14" fill="#eef2f8" stroke="#d8e0ec"/>
+  <text class="text" x="636" y="482" font-size="12">radius-sm / radius-md / radius-lg</text>
+  <rect x="636" y="502" width="140" height="74" rx="10" fill="#ffffff" stroke="#d8e0ec"/>
+  <rect x="804" y="502" width="140" height="74" rx="10" fill="#ffffff" stroke="#d8e0ec"/>
+  <text class="sub" x="650" y="546" font-size="11">shadow-sm</text>
+  <text class="sub" x="818" y="546" font-size="11">shadow-md</text>
+
+  <text class="sub" x="24" y="628" font-size="12">Latest token snapshot for visual review</text>
+</svg>

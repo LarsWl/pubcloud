@@ -1,0 +1,44 @@
+<svg width="1440" height="900" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .bg { fill: #f5f7fb; }
+      .panel { fill: #ffffff; }
+      .muted { fill: #eef2f8; }
+      .border { stroke: #d8e0ec; }
+      .text { fill: #1f2937; font-family: Nunito, 'Noto Sans', sans-serif; }
+      .sub { fill: #52607a; font-family: Nunito, 'Noto Sans', sans-serif; }
+      .danger { fill: #b91c1c; }
+      .danger-soft { fill: #fee2e2; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1440" height="900"/>
+  <rect class="panel border" x="0.5" y="0.5" width="1439" height="64"/>
+  <text class="text" x="32" y="40" font-size="22" font-weight="700">PubCloud</text>
+  <text class="text" x="327" y="37" font-size="15" font-weight="700">Files</text>
+
+  <rect class="panel border" x="16.5" y="80.5" width="280" height="804" rx="12"/>
+  <text class="text" x="36" y="114" font-size="14" font-weight="700">Folders</text>
+  <text class="text" x="44" y="151" font-size="13">Home</text>
+  <text class="text" x="44" y="179" font-size="13">Family</text>
+  <text class="text" x="64" y="207" font-size="13">Photos</text>
+  <rect class="danger-soft" x="36" y="218" width="248" height="34" rx="8"/>
+  <text class="danger" x="52" y="240" font-size="13" font-weight="700">Private archive (forbidden)</text>
+
+  <rect class="panel border" x="312.5" y="80.5" width="1111" height="804" rx="12"/>
+  <text class="sub" x="340" y="116" font-size="12" font-weight="600">Home / Family / Private archive</text>
+
+  <rect class="danger-soft" x="516" y="220" width="704" height="350" rx="16"/>
+  <circle cx="868" cy="290" r="32" fill="#b91c1c"/>
+  <text x="858" y="298" font-size="24" font-weight="700" fill="#ffffff" font-family="Nunito, 'Noto Sans', sans-serif">!</text>
+  <text class="text" x="746" y="352" font-size="28" font-weight="700">Access denied</text>
+  <text class="sub" x="692" y="386" font-size="15">You do not have permission to open this folder.</text>
+  <text class="sub" x="710" y="410" font-size="15">Ask the owner to update access policy.</text>
+
+  <rect class="panel" x="726" y="448" width="120" height="40" rx="8" stroke="#b91c1c"/>
+  <text class="danger" x="751" y="473" font-size="14" font-weight="700">Go back</text>
+  <rect class="danger" x="860" y="448" width="142" height="40" rx="8"/>
+  <text x="886" y="473" font-size="14" font-weight="700" fill="#ffffff" font-family="Nunito, 'Noto Sans', sans-serif">Request access</text>
+
+  <text class="sub" x="340" y="860" font-size="12">Wireframe: D-05 forbidden folder state</text>
+</svg>

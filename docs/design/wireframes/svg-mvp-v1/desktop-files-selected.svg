@@ -1,0 +1,87 @@
+<svg width="1440" height="900" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .bg { fill: #f5f7fb; }
+      .panel { fill: #ffffff; }
+      .muted { fill: #eef2f8; }
+      .border { stroke: #d8e0ec; }
+      .text { fill: #1f2937; font-family: Nunito, 'Noto Sans', sans-serif; }
+      .sub { fill: #52607a; font-family: Nunito, 'Noto Sans', sans-serif; }
+      .accent { fill: #2563eb; }
+      .accent-soft { fill: #dbeafe; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1440" height="900"/>
+  <rect class="panel border" x="0.5" y="0.5" width="1439" height="64"/>
+  <text class="text" x="32" y="40" font-size="22" font-weight="700">PubCloud</text>
+  <rect class="accent-soft" x="306" y="17" width="70" height="30" rx="8"/>
+  <text class="text" x="327" y="37" font-size="15" font-weight="700">Files</text>
+
+  <rect class="panel border" x="16.5" y="80.5" width="260" height="804" rx="12"/>
+  <text class="text" x="36" y="114" font-size="14" font-weight="700">Folders</text>
+  <text class="text" x="44" y="151" font-size="13" font-weight="700">Family</text>
+  <rect class="accent-soft" x="36" y="162" width="220" height="34" rx="8"/>
+  <text class="text" x="52" y="184" font-size="13" font-weight="700">Photos</text>
+
+  <rect class="panel border" x="292.5" y="80.5" width="839" height="804" rx="12"/>
+  <text class="sub" x="320" y="116" font-size="12" font-weight="600">Home / Family / Photos</text>
+  <text class="text" x="320" y="148" font-size="24" font-weight="700">Photos</text>
+
+  <!-- selection action bar -->
+  <rect class="accent" x="320" y="170" width="795" height="44" rx="10"/>
+  <text x="340" y="198" font-size="14" font-weight="700" fill="#ffffff" font-family="Nunito, 'Noto Sans', sans-serif">2 items selected</text>
+  <text x="520" y="198" font-size="13" font-weight="600" fill="#ffffff" font-family="Nunito, 'Noto Sans', sans-serif">Download</text>
+  <text x="620" y="198" font-size="13" font-weight="600" fill="#ffffff" font-family="Nunito, 'Noto Sans', sans-serif">Move</text>
+  <text x="690" y="198" font-size="13" font-weight="600" fill="#ffffff" font-family="Nunito, 'Noto Sans', sans-serif">Remove</text>
+
+  <!-- row -->
+  <g>
+    <rect class="panel border" x="320.5" y="232.5" width="180" height="150" rx="10"/>
+    <rect class="muted" x="336" y="248" width="40" height="32" rx="6"/>
+    <text class="text" x="336" y="310" font-size="14" font-weight="700">IMG_2241.jpg</text>
+    <text class="sub" x="336" y="332" font-size="12">2.4 MB</text>
+  </g>
+  <g>
+    <rect x="516.5" y="232.5" width="180" height="150" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+    <rect class="accent-soft" x="532" y="248" width="40" height="32" rx="6"/>
+    <circle cx="678" cy="252" r="9" fill="#2563eb"/>
+    <text x="674" y="257" font-size="10" font-weight="700" fill="#ffffff" font-family="Nunito, 'Noto Sans', sans-serif">1</text>
+    <text class="text" x="532" y="310" font-size="14" font-weight="700">IMG_2242.jpg</text>
+    <text class="sub" x="532" y="332" font-size="12">2.1 MB</text>
+  </g>
+  <g>
+    <rect x="712.5" y="232.5" width="180" height="150" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+    <rect class="accent-soft" x="728" y="248" width="40" height="32" rx="6"/>
+    <circle cx="874" cy="252" r="9" fill="#2563eb"/>
+    <text x="870" y="257" font-size="10" font-weight="700" fill="#ffffff" font-family="Nunito, 'Noto Sans', sans-serif">2</text>
+    <text class="text" x="728" y="310" font-size="14" font-weight="700">IMG_2243.jpg</text>
+    <text class="sub" x="728" y="332" font-size="12">2.8 MB</text>
+  </g>
+  <g>
+    <rect class="panel border" x="908.5" y="232.5" width="180" height="150" rx="10"/>
+    <rect class="muted" x="924" y="248" width="40" height="32" rx="6"/>
+    <text class="text" x="924" y="310" font-size="14" font-weight="700">IMG_2244.jpg</text>
+    <text class="sub" x="924" y="332" font-size="12">2.3 MB</text>
+  </g>
+
+  <g>
+    <rect class="panel border" x="320.5" y="398.5" width="180" height="150" rx="10"/>
+    <rect class="muted" x="336" y="414" width="40" height="32" rx="6"/>
+    <text class="text" x="336" y="476" font-size="14" font-weight="700">Family-2025</text>
+    <text class="sub" x="336" y="498" font-size="12">Folder</text>
+  </g>
+
+  <!-- details side panel -->
+  <rect class="panel border" x="1147.5" y="80.5" width="276" height="804" rx="12"/>
+  <text class="text" x="1168" y="116" font-size="16" font-weight="700">Details</text>
+  <rect class="muted" x="1168" y="132" width="236" height="140" rx="10"/>
+  <text class="text" x="1168" y="304" font-size="14" font-weight="700">IMG_2242.jpg</text>
+  <text class="sub" x="1168" y="328" font-size="12">Type: image/jpeg</text>
+  <text class="sub" x="1168" y="350" font-size="12">Size: 2.1 MB</text>
+  <text class="sub" x="1168" y="372" font-size="12">Modified: 2026-03-01</text>
+  <rect class="accent" x="1168" y="400" width="100" height="34" rx="8"/>
+  <text x="1198" y="422" font-size="12" font-weight="700" fill="#ffffff" font-family="Nunito, 'Noto Sans', sans-serif">Share</text>
+
+  <text class="sub" x="320" y="860" font-size="12">Wireframe: D-03 selected files with bulk actions and details panel</text>
+</svg>
