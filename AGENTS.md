@@ -37,6 +37,7 @@ Use documentation indexes instead of duplicating detailed decisions in this file
 - Architecture Decision Records index: `docs/adr/README.md`
 - UML diagrams index: `docs/uml/README.md`
 - Implementation notes index: `docs/implementation/README.md`
+- Design documentation index: `docs/design/README.md`
 
 If this file and ADRs diverge, ADR documentation is the source of truth.
 
@@ -61,10 +62,16 @@ These rules are required for every meaningful code change.
 
 - Always update documentation for non-trivial changes.
 - Always use the `project-documentation` skill when preparing decision/implementation documentation.
+- For UI/UX and navigation decisions, create/update design artifacts in `docs/design/` and update `docs/design/README.md`.
 - For architecture or major technical direction changes:
   - create/update ADRs in `docs/adr/`
   - update `docs/adr/README.md`
 - Update UML and implementation docs when behavior/structure materially changes.
+
+## Skill Participation (Mandatory)
+
+- Always involve `professional-ui-ux-design` when making or changing design decisions (visual direction, navigation, wireframes, tokens, component UX behavior).
+- Always involve `senior-fullstack-ruby-on-rails` when implementing, refactoring, or testing application code.
 
 ## Engineering Principles
 
