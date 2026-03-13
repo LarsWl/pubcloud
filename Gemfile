@@ -53,6 +53,9 @@ group :development, :test do
 end
 
 group :development do
+  # Ruby language server used by editors (Zed, VS Code, etc.)
+  gem "ruby-lsp", require: false
+
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
 end
