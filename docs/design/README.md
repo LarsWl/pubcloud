@@ -20,6 +20,16 @@ This directory stores formal UI/UX artifacts for the project.
 - [tokens/mvp-file-browser-tokens.md](./tokens/mvp-file-browser-tokens.md) - semantic visual tokens for the MVP file browser
 - [components/mvp-file-browser-components.md](./components/mvp-file-browser-components.md) - implementation-ready behavior specs for core UI components
 
+## File Upload and Download Design Package (mvp-v3)
+
+- ADR: [2026-03-14-005 file download and upload MVC](../adr/2026-03-14-005-file-download-and-upload-mvc.md)
+- [wireframes/file-upload-download.md](./wireframes/file-upload-download.md) - upload form and Download link decision
+- [wireframes/wireframes-latest-upload.svg](./wireframes/wireframes-latest-upload.svg) - composite: D-07 blank · D-08 error · M-04 mobile
+- [wireframes/svg-mvp-v1/desktop-files-with-download.svg](./wireframes/svg-mvp-v1/desktop-files-with-download.svg) - D-06 file browser with Download links
+- [wireframes/svg-mvp-v1/desktop-upload-form.svg](./wireframes/svg-mvp-v1/desktop-upload-form.svg) - D-07 desktop upload form blank
+- [wireframes/svg-mvp-v1/desktop-upload-form-error.svg](./wireframes/svg-mvp-v1/desktop-upload-form-error.svg) - D-08 desktop upload form error
+- [wireframes/svg-mvp-v1/mobile-upload-form.svg](./wireframes/svg-mvp-v1/mobile-upload-form.svg) - M-04 mobile upload form
+
 ## Sign-in Page Design Package
 
 - [flows/auth-flow.md](./flows/auth-flow.md) - authentication sign-in / sign-out flow
@@ -35,7 +45,9 @@ This directory stores formal UI/UX artifacts for the project.
 
 - [flows/flows-latest.md](./flows/flows-latest.md)
 - [flows/auth-flow.svg](./flows/auth-flow.svg)
-- [wireframes/wireframes-latest.md](./wireframes/wireframes-latest.md)
+- [wireframes/wireframes-latest.md](./wireframes/wireframes-latest.md) — mvp-v3
+- [wireframes/wireframes-latest-desktop.svg](./wireframes/wireframes-latest-desktop.svg) — D-06 file browser with Download
+- [wireframes/wireframes-latest-upload.svg](./wireframes/wireframes-latest-upload.svg) — upload form composite
 - [wireframes/wireframes-latest-signin.svg](./wireframes/wireframes-latest-signin.svg)
 - [tokens/tokens-latest.md](./tokens/tokens-latest.md)
 - [components/components-latest.md](./components/components-latest.md)
