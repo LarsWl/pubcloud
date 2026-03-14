@@ -3,6 +3,7 @@
 .bundle
 .env
 .env.*
+!.env.example
 /vendor/bundle
 /log/*
 /tmp/*

@@ -10,6 +10,8 @@ This directory stores implementation-focused notes for delivered slices.
 - [2026-03-14-folder-model-and-real-file-browser.md](./2026-03-14-folder-model-and-real-file-browser.md)
 - [2026-03-14-stimulus-pipeline-and-folder-tree-hover.md](./2026-03-14-stimulus-pipeline-and-folder-tree-hover.md)
 - [2026-03-14-file-download-and-upload.md](./2026-03-14-file-download-and-upload.md)
+- [2026-03-14-sign-in-page.md](./2026-03-14-sign-in-page.md)
+- [2026-03-15-reverse-proxy-setup.md](./2026-03-15-reverse-proxy-setup.md)
 
 ## Usage
 
