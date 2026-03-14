@@ -1,0 +1,138 @@
+<svg width="1440" height="900" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .bg { fill: #f5f7fb; }
+      .panel { fill: #ffffff; }
+      .muted { fill: #eef2f8; }
+      .border { stroke: #d8e0ec; }
+      .text { fill: #1f2937; font-family: Nunito, 'Noto Sans', sans-serif; }
+      .sub { fill: #52607a; font-family: Nunito, 'Noto Sans', sans-serif; }
+      .accent { fill: #2563eb; }
+      .accent-soft { fill: #dbeafe; }
+      .link { fill: #2563eb; font-family: Nunito, 'Noto Sans', sans-serif; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1440" height="900"/>
+
+  <!-- Top app bar -->
+  <rect class="panel border" x="0.5" y="0.5" width="1439" height="64"/>
+  <text class="text" x="32" y="40" font-size="22" font-weight="700">PubCloud</text>
+  <text class="text" x="220" y="40" font-size="15" font-weight="600">Dashboard</text>
+  <rect class="accent-soft" x="306" y="17" width="70" height="30" rx="8"/>
+  <text class="text" x="327" y="37" font-size="15" font-weight="700">Files</text>
+  <text class="text" x="410" y="40" font-size="15" font-weight="600">Shared</text>
+  <text class="text" x="490" y="40" font-size="15" font-weight="600">Admin</text>
+  <rect class="muted" x="1230" y="16" width="178" height="32" rx="16"/>
+  <text class="sub" x="1248" y="37" font-size="13" font-weight="600">Search files...</text>
+
+  <!-- Sidebar -->
+  <rect class="panel border" x="16.5" y="80.5" width="280" height="804" rx="12"/>
+  <text class="text" x="36" y="114" font-size="14" font-weight="700">Folders</text>
+  <rect class="accent-soft" x="28" y="128" width="256" height="36" rx="8"/>
+  <text class="text" x="44" y="151" font-size="13" font-weight="700">Home</text>
+  <text class="text" x="44" y="186" font-size="13">Family</text>
+  <text class="text" x="64" y="214" font-size="13">Photos</text>
+  <text class="text" x="64" y="242" font-size="13">Videos</text>
+  <text class="text" x="44" y="270" font-size="13">Work</text>
+  <text class="text" x="64" y="298" font-size="13">Receipts</text>
+  <text class="text" x="44" y="326" font-size="13">Archive</text>
+
+  <!-- Content shell -->
+  <rect class="panel border" x="312.5" y="80.5" width="1111" height="804" rx="12"/>
+  <text class="sub" x="340" y="116" font-size="12" font-weight="600">Home / Family / Photos</text>
+  <text class="text" x="340" y="148" font-size="24" font-weight="700">Photos</text>
+
+  <!-- Header actions -->
+  <rect class="muted" x="1080" y="102" width="96" height="36" rx="8"/>
+  <text class="text" x="1106" y="125" font-size="13" font-weight="600">New folder</text>
+  <rect class="accent" x="1188" y="102" width="88" height="36" rx="8"/>
+  <text x="1216" y="125" font-size="13" font-weight="700" fill="#ffffff" font-family="Nunito, 'Noto Sans', sans-serif">Upload</text>
+
+  <!-- Grid divider -->
+  <rect class="muted" x="340" y="170" width="1055" height="2"/>
+
+  <!-- Cards row 1 -->
+  <!-- Folder: Trip-Italy (no download) -->
+  <g>
+    <rect class="panel border" x="340.5" y="196.5" width="180" height="170" rx="10"/>
+    <rect class="muted" x="356" y="212" width="40" height="32" rx="6"/>
+    <text class="text" x="356" y="274" font-size="14" font-weight="700">Trip-Italy</text>
+    <text class="sub" x="356" y="296" font-size="12">Folder</text>
+  </g>
+  <!-- File: IMG_2241.jpg -->
+  <g>
+    <rect class="panel border" x="536.5" y="196.5" width="180" height="170" rx="10"/>
+    <rect class="muted" x="552" y="212" width="40" height="32" rx="6"/>
+    <text class="text" x="552" y="274" font-size="14" font-weight="700">IMG_2241.jpg</text>
+    <text class="sub" x="552" y="296" font-size="12">2.4 MB</text>
+    <text class="link" x="552" y="318" font-size="11" font-weight="600">↓ Download</text>
+  </g>
+  <!-- File: IMG_2242.jpg -->
+  <g>
+    <rect class="panel border" x="732.5" y="196.5" width="180" height="170" rx="10"/>
+    <rect class="muted" x="748" y="212" width="40" height="32" rx="6"/>
+    <text class="text" x="748" y="274" font-size="14" font-weight="700">IMG_2242.jpg</text>
+    <text class="sub" x="748" y="296" font-size="12">2.1 MB</text>
+    <text class="link" x="748" y="318" font-size="11" font-weight="600">↓ Download</text>
+  </g>
+  <!-- File: IMG_2243.jpg -->
+  <g>
+    <rect class="panel border" x="928.5" y="196.5" width="180" height="170" rx="10"/>
+    <rect class="muted" x="944" y="212" width="40" height="32" rx="6"/>
+    <text class="text" x="944" y="274" font-size="14" font-weight="700">IMG_2243.jpg</text>
+    <text class="sub" x="944" y="296" font-size="12">2.8 MB</text>
+    <text class="link" x="944" y="318" font-size="11" font-weight="600">↓ Download</text>
+  </g>
+  <!-- File: IMG_2244.jpg -->
+  <g>
+    <rect class="panel border" x="1124.5" y="196.5" width="180" height="170" rx="10"/>
+    <rect class="muted" x="1140" y="212" width="40" height="32" rx="6"/>
+    <text class="text" x="1140" y="274" font-size="14" font-weight="700">IMG_2244.jpg</text>
+    <text class="sub" x="1140" y="296" font-size="12">2.3 MB</text>
+    <text class="link" x="1140" y="318" font-size="11" font-weight="600">↓ Download</text>
+  </g>
+
+  <!-- Cards row 2 -->
+  <!-- Folder: Family-2025 (no download) -->
+  <g>
+    <rect class="panel border" x="340.5" y="382.5" width="180" height="170" rx="10"/>
+    <rect class="muted" x="356" y="398" width="40" height="32" rx="6"/>
+    <text class="text" x="356" y="460" font-size="14" font-weight="700">Family-2025</text>
+    <text class="sub" x="356" y="482" font-size="12">Folder</text>
+  </g>
+  <!-- File: IMG_2288.jpg -->
+  <g>
+    <rect class="panel border" x="536.5" y="382.5" width="180" height="170" rx="10"/>
+    <rect class="muted" x="552" y="398" width="40" height="32" rx="6"/>
+    <text class="text" x="552" y="460" font-size="14" font-weight="700">IMG_2288.jpg</text>
+    <text class="sub" x="552" y="482" font-size="12">1.9 MB</text>
+    <text class="link" x="552" y="504" font-size="11" font-weight="600">↓ Download</text>
+  </g>
+  <!-- File: IMG_2290.jpg -->
+  <g>
+    <rect class="panel border" x="732.5" y="382.5" width="180" height="170" rx="10"/>
+    <rect class="muted" x="748" y="398" width="40" height="32" rx="6"/>
+    <text class="text" x="748" y="460" font-size="14" font-weight="700">IMG_2290.jpg</text>
+    <text class="sub" x="748" y="482" font-size="12">2.2 MB</text>
+    <text class="link" x="748" y="504" font-size="11" font-weight="600">↓ Download</text>
+  </g>
+  <!-- File: IMG_2291.jpg -->
+  <g>
+    <rect class="panel border" x="928.5" y="382.5" width="180" height="170" rx="10"/>
+    <rect class="muted" x="944" y="398" width="40" height="32" rx="6"/>
+    <text class="text" x="944" y="460" font-size="14" font-weight="700">IMG_2291.jpg</text>
+    <text class="sub" x="944" y="482" font-size="12">2.0 MB</text>
+    <text class="link" x="944" y="504" font-size="11" font-weight="600">↓ Download</text>
+  </g>
+  <!-- File: IMG_2292.jpg -->
+  <g>
+    <rect class="panel border" x="1124.5" y="382.5" width="180" height="170" rx="10"/>
+    <rect class="muted" x="1140" y="398" width="40" height="32" rx="6"/>
+    <text class="text" x="1140" y="460" font-size="14" font-weight="700">IMG_2292.jpg</text>
+    <text class="sub" x="1140" y="482" font-size="12">2.5 MB</text>
+    <text class="link" x="1140" y="504" font-size="11" font-weight="600">↓ Download</text>
+  </g>
+
+  <text class="sub" x="340" y="860" font-size="12">Wireframe: D-06 file browser with per-card Download link</text>
+</svg>
