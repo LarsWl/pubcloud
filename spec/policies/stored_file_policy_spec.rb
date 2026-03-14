@@ -103,6 +103,46 @@ RSpec.describe StoredFilePolicy do
     end
   end
 
+  describe "#download?" do
+    it "allows owner" do
+      expect(described_class.new(owner, stored_file).download?).to be(true)
+    end
+
+    it "allows viewer with active grant" do
+      FileGrant.create!(stored_file: stored_file, user: viewer, role: :viewer)
+      expect(described_class.new(viewer, stored_file).download?).to be(true)
+    end
+
+    it "denies user with no grant" do
+      expect(described_class.new(viewer, stored_file).download?).to be(false)
+    end
+
+    it "denies unauthenticated" do
+      expect(described_class.new(nil, stored_file).download?).to be(false)
+    end
+
+    it "denies access to deleted file" do
+      stored_file.update!(deleted_at: Time.current)
+      expect(described_class.new(owner, stored_file).download?).to be(false)
+    end
+  end
+
+  describe "#create?" do
+    let(:new_file) { StoredFile.new(owner: owner, name: "new.txt") }
+
+    it "allows any authenticated user" do
+      expect(described_class.new(owner, new_file).create?).to be(true)
+    end
+
+    it "allows non-owner authenticated user" do
+      expect(described_class.new(viewer, new_file).create?).to be(true)
+    end
+
+    it "denies unauthenticated" do
+      expect(described_class.new(nil, new_file).create?).to be(false)
+    end
+  end
+
   describe "scope" do
     it "returns only active accessible files" do
       granted = StoredFile.create!(owner: owner, name: "shared.doc")

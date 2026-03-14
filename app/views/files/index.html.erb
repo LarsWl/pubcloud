@@ -61,7 +61,8 @@
           <label for="files-mobile-drawer-toggle" class="files-mobile-folder-button">Folders</label>
           <div class="files-content-actions">
             <button type="button" class="files-button files-button-muted" disabled>New folder</button>
-            <button type="button" class="files-button files-button-primary" disabled>Upload</button>
+            <%= link_to "Upload", new_file_path(folder_id: @current_folder&.id),
+                  class: "files-button files-button-primary" %>
           </div>
         </header>
 
@@ -100,6 +101,8 @@
                 <% end %>
                 <h3><%= card[:name] %></h3>
                 <p><%= card[:meta] %></p>
+                <%= link_to "Download", download_file_path(card[:id]),
+                      class: "files-card-download-link" %>
                 <label for="files-mobile-actions-toggle" class="files-mobile-action-trigger">
                   Actions
                 </label>

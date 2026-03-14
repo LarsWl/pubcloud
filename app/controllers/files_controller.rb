@@ -13,6 +13,49 @@ class FilesController < ApplicationController
     @details_card      = nil
   end
 
+  def new
+    @stored_file      = StoredFile.new(folder_id: params[:folder_id])
+    @current_folder_id = params[:folder_id]
+    authorize @stored_file, :create?
+  end
+
+  def create
+    @stored_file = StoredFile.new(owner: current_user, folder_id: file_params[:folder_id])
+    authorize @stored_file, :create?
+
+    if file_params[:file].blank?
+      @stored_file.errors.add(:file, "must be provided")
+      @current_folder_id = file_params[:folder_id]
+      render :new, status: :unprocessable_entity
+      return
+    end
+
+    @stored_file.name = file_params[:file].original_filename
+    @stored_file.file.attach(file_params[:file])
+
+    if @stored_file.save
+      redirect_to files_path(folder_id: file_params[:folder_id].presence), notice: "File uploaded."
+    else
+      @current_folder_id = file_params[:folder_id]
+      render :new, status: :unprocessable_entity
+    end
+  end
+
+  def download
+    stored_file = StoredFile.find(params[:id])
+    authorize stored_file, :download?
+
+    unless stored_file.file.attached?
+      redirect_to files_path, alert: "This file has no attachment."
+      return
+    end
+
+    send_data stored_file.file.download,
+              filename: stored_file.name,
+              content_type: stored_file.file.content_type,
+              disposition: "attachment"
+  end
+
   private
 
   def resolve_current_folder
@@ -70,6 +113,10 @@ class FilesController < ApplicationController
     end
 
     [ home_node ] + folder_nodes
+  end
+
+  def file_params
+    params.require(:stored_file).permit(:file, :folder_id)
   end
 
   def ancestor_ids(folder)

@@ -9,7 +9,11 @@ Rails.application.routes.draw do
     resources :audit_events, only: %i[index]
   end
 
-  resources :files, only: %i[index]
+  resources :files, only: %i[index new create] do
+    member do
+      get :download
+    end
+  end
 
   root "dashboard#show"
 

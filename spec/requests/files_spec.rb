@@ -102,4 +102,150 @@ RSpec.describe "Files", type: :request do
       expect(response.body).to include("Access denied")
     end
   end
+
+  describe "GET /files/:id/download" do
+    let(:stored_file) { StoredFile.create!(owner: user, name: "report.pdf") }
+
+    before do
+      stored_file.file.attach(
+        io: StringIO.new("pdf content"),
+        filename: "report.pdf",
+        content_type: "application/pdf"
+      )
+    end
+
+    it "redirects unauthenticated user to sign in" do
+      get download_file_path(stored_file)
+
+      expect(response).to redirect_to(new_user_session_path)
+    end
+
+    it "allows owner to download" do
+      sign_in user
+
+      get download_file_path(stored_file)
+
+      expect(response).to have_http_status(:ok)
+      expect(response.content_type).to include("application/pdf")
+      expect(response.headers["Content-Disposition"]).to include("attachment")
+      expect(response.headers["Content-Disposition"]).to include("report.pdf")
+    end
+
+    it "allows user with active grant to download" do
+      grant_user = User.create!(
+        email: "granted@example.com",
+        password: "password123",
+        password_confirmation: "password123"
+      )
+      FileGrant.create!(stored_file: stored_file, user: grant_user, role: :viewer)
+      sign_in grant_user
+
+      get download_file_path(stored_file)
+
+      expect(response).to have_http_status(:ok)
+    end
+
+    it "denies user with no grant and redirects with alert" do
+      sign_in other
+
+      get download_file_path(stored_file)
+
+      expect(response).to redirect_to(files_path)
+      expect(flash[:alert]).to be_present
+    end
+
+    it "redirects with alert when file has no attachment" do
+      empty_file = StoredFile.create!(owner: user, name: "empty.txt")
+      sign_in user
+
+      get download_file_path(empty_file)
+
+      expect(response).to redirect_to(files_path)
+      expect(flash[:alert]).to be_present
+    end
+
+    it "returns 404 for non-existent id" do
+      sign_in user
+
+      get download_file_path(999_999)
+
+      expect(response).to have_http_status(:not_found)
+    end
+  end
+
+  describe "GET /files/new" do
+    it "redirects unauthenticated user to sign in" do
+      get new_file_path
+
+      expect(response).to redirect_to(new_user_session_path)
+    end
+
+    it "renders upload form" do
+      sign_in user
+
+      get new_file_path
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include("Upload a file")
+    end
+
+    it "threads folder_id into the form" do
+      folder = Folder.create!(owner: user, name: "Docs")
+      sign_in user
+
+      get new_file_path(folder_id: folder.id)
+
+      expect(response.body).to include(folder.id.to_s)
+    end
+  end
+
+  describe "POST /files" do
+    let(:upload) do
+      Rack::Test::UploadedFile.new(
+        StringIO.new("hello"),
+        "text/plain",
+        original_filename: "hello.txt"
+      )
+    end
+
+    it "redirects unauthenticated user to sign in" do
+      post files_path, params: { stored_file: { file: upload } }
+
+      expect(response).to redirect_to(new_user_session_path)
+    end
+
+    it "creates StoredFile with attachment and redirects" do
+      sign_in user
+
+      expect {
+        post files_path, params: { stored_file: { file: upload, folder_id: "" } }
+      }.to change(StoredFile, :count).by(1)
+
+      expect(response).to redirect_to(files_path(folder_id: nil))
+      expect(flash[:notice]).to eq("File uploaded.")
+      f = StoredFile.last
+      expect(f.owner).to eq(user)
+      expect(f.name).to eq("hello.txt")
+      expect(f.file.attached?).to be(true)
+    end
+
+    it "uploads into correct folder" do
+      folder = Folder.create!(owner: user, name: "Docs")
+      sign_in user
+
+      post files_path, params: { stored_file: { file: upload, folder_id: folder.id } }
+
+      expect(response).to redirect_to(files_path(folder_id: folder.id.to_s))
+      expect(StoredFile.last.folder).to eq(folder)
+    end
+
+    it "re-renders form with 422 when no file provided" do
+      sign_in user
+
+      post files_path, params: { stored_file: { file: nil, folder_id: "" } }
+
+      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response.body).to include("Upload a file")
+    end
+  end
 end
