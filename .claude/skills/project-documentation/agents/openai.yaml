@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Documentation"
+  short_description: "Create ADR records and UML docs for codebases"
+  default_prompt: "Document the project using ADR and UML."
