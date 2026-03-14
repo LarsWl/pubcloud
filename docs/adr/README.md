@@ -19,6 +19,7 @@ This directory captures the initial architectural baseline for the personal clou
 | 2026-03-14-003 | 2026-03-14 | decided | [MVP file browser visual direction and navigation architecture](./2026-03-14-003-mvp-file-browser-visual-and-navigation-architecture.md) |
 | 2026-03-14-004 | 2026-03-14 | decided | [Separate Folder model and real DB data in FilesController](./2026-03-14-004-folder-model-and-real-file-browser-data.md) |
 | 2026-03-14-005 | 2026-03-14 | decided | [Activate importmap-rails + stimulus-rails JS pipeline](./2026-03-14-005-stimulus-js-pipeline-activation.md) |
+| 2026-03-14-006 | 2026-03-14 | decided | [File download and upload: MVC approach and serving strategy](./2026-03-14-006-file-download-and-upload-mvc.md) |
 
 ## Notes
 

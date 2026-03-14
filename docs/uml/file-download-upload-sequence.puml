@@ -1,0 +1,106 @@
+'
+' Scope: HTTP request lifecycle for file download and file upload through FilesController.
+'        Covers authorization checks, Active Storage interaction, and redirect/send paths.
+'
+@startuml
+title File Download and Upload — Request Sequence
+
+actor User
+participant "Browser" as Browser
+participant "Devise\nauthenticate_user!" as Auth
+participant "FilesController" as Controller
+participant "StoredFilePolicy\n(Pundit)" as Policy
+participant "StoredFile\n(Active Storage)" as Model
+participant "ApplicationController\nrescue_from" as Rescue
+
+' ─────────────────────────────────────────────────────
+' DOWNLOAD FLOW
+' ─────────────────────────────────────────────────────
+
+group Download: GET /files/:id/download
+
+  User -> Browser: click Download link
+  Browser -> Controller: GET /files/:id/download
+
+  Controller -> Auth: authenticate_user!
+  alt unauthenticated
+    Auth --> Browser: 302 → /users/sign_in
+  end
+
+  Controller -> Model: StoredFile.find(params[:id])
+  alt not found
+    Model --> Browser: 404 Not Found
+  end
+
+  Controller -> Policy: authorize file, :download?
+  Policy -> Policy: show? (active? && owner? || active grant?)
+  alt not authorized
+    Policy --> Rescue: raise NotAuthorizedError
+    Rescue --> Browser: 302 → /files + alert flash
+  end
+
+  Controller -> Model: file.attached?
+  alt not attached
+    Controller --> Browser: 302 → /files + alert flash
+  end
+
+  Controller -> Model: file.download (blob bytes)
+  Model --> Controller: binary data
+  Controller --> Browser: 200 + Content-Disposition: attachment\n+ Content-Type: blob.content_type
+
+end
+
+' ─────────────────────────────────────────────────────
+' UPLOAD FLOW — new
+' ─────────────────────────────────────────────────────
+
+group Upload (new form): GET /files/new
+
+  User -> Browser: click Upload button
+  Browser -> Controller: GET /files/new [?folder_id=X]
+
+  Controller -> Auth: authenticate_user!
+  alt unauthenticated
+    Auth --> Browser: 302 → /users/sign_in
+  end
+
+  Controller -> Policy: authorize StoredFile.new, :create?
+  Policy -> Policy: user.present?
+
+  Controller --> Browser: 200 + upload form (new.html.erb)
+
+end
+
+' ─────────────────────────────────────────────────────
+' UPLOAD FLOW — create
+' ─────────────────────────────────────────────────────
+
+group Upload (submit): POST /files
+
+  User -> Browser: select file + submit form
+  Browser -> Controller: POST /files [multipart: stored_file[file], stored_file[folder_id]]
+
+  Controller -> Auth: authenticate_user!
+  alt unauthenticated
+    Auth --> Browser: 302 → /users/sign_in
+  end
+
+  Controller -> Policy: authorize StoredFile.new, :create?
+
+  alt no file in params
+    Controller --> Browser: 422 + new.html.erb (error: file must be provided)
+  end
+
+  Controller -> Model: StoredFile.new(owner: current_user, folder_id:, name: original_filename)
+  Controller -> Model: file.attach(uploaded_file)
+  Controller -> Model: save
+  alt save fails (validation error)
+    Model --> Controller: errors
+    Controller --> Browser: 422 + new.html.erb (validation errors)
+  end
+
+  Controller --> Browser: 302 → /files[?folder_id=X] + notice flash
+
+end
+
+@enduml

@@ -1,0 +1,75 @@
+<% content_for :title, "Upload File • Pubcloud" %>
+
+<% content_for :app_shell do %>
+  <div class="files-page">
+    <header class="files-top-bar">
+      <div class="files-brand">PubCloud</div>
+
+      <nav class="files-global-nav" aria-label="Primary">
+        <%= link_to "Dashboard", root_path, class: "files-nav-link" %>
+        <%= link_to "Files", files_path, class: "files-nav-link is-active", aria: { current: "page" } %>
+        <span class="files-nav-link is-disabled">Shared</span>
+        <% if current_user.admin? %>
+          <%= link_to "Admin", admin_invitations_path, class: "files-nav-link" %>
+        <% else %>
+          <span class="files-nav-link is-disabled">Admin</span>
+        <% end %>
+      </nav>
+
+      <div class="files-top-tools">
+        <div class="files-session">
+          <span class="files-session-label">Signed in as <strong><%= current_user.email %></strong></span>
+          <%= button_to "Sign out", destroy_user_session_path, method: :delete, class: "files-sign-out-button" %>
+        </div>
+      </div>
+    </header>
+
+    <% if notice.present? || alert.present? %>
+      <div class="files-flashes" aria-live="polite">
+        <% if notice.present? %>
+          <p class="files-flash files-flash-notice"><%= notice %></p>
+        <% end %>
+        <% if alert.present? %>
+          <p class="files-flash files-flash-alert"><%= alert %></p>
+        <% end %>
+      </div>
+    <% end %>
+
+    <div class="files-upload-layout">
+      <div class="files-upload-panel">
+        <header class="files-upload-header">
+          <p class="files-breadcrumbs">
+            <%= link_to "Files", files_path(folder_id: @current_folder_id) %> / Upload
+          </p>
+          <h1>Upload a file</h1>
+        </header>
+
+        <%= form_with model: @stored_file, url: files_path, method: :post,
+              multipart: true do |f| %>
+          <%= f.hidden_field :folder_id, value: @current_folder_id %>
+
+          <% if @stored_file.errors.any? %>
+            <div class="files-upload-errors" role="alert">
+              <ul>
+                <% @stored_file.errors.full_messages.each do |msg| %>
+                  <li><%= msg %></li>
+                <% end %>
+              </ul>
+            </div>
+          <% end %>
+
+          <div class="files-upload-field">
+            <%= f.label :file, "Choose file" %>
+            <%= f.file_field :file, required: true %>
+          </div>
+
+          <div class="files-upload-actions">
+            <%= f.submit "Upload", class: "files-button files-button-primary" %>
+            <%= link_to "Cancel", files_path(folder_id: @current_folder_id),
+                  class: "files-button files-button-muted" %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+<% end %>

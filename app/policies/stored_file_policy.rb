@@ -6,6 +6,14 @@ class StoredFilePolicy < ApplicationPolicy
     owner? || record.file_grants.active.exists?(user_id: user.id)
   end
 
+  def download?
+    show?
+  end
+
+  def create?
+    user.present?
+  end
+
   def update?
     return false unless user
     return false unless record.active?

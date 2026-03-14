@@ -787,3 +787,89 @@
     border-radius: var(--radius-md);
   }
 }
+
+/* ============================================================
+   Upload form
+   ============================================================ */
+
+.files-upload-layout {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-5) var(--space-4);
+}
+
+.files-upload-panel {
+  background: var(--color-surface-panel);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  max-width: 540px;
+  padding: var(--space-6);
+  width: 100%;
+}
+
+.files-upload-header {
+  border-bottom: 1px solid var(--color-surface-muted);
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--space-4);
+}
+
+.files-upload-header h1 {
+  font-size: 24px;
+  font-weight: 700;
+  margin: var(--space-2) 0 0;
+}
+
+.files-upload-errors {
+  background: #ffe9ea;
+  border-radius: var(--radius-sm);
+  color: var(--color-feedback-danger);
+  font-size: var(--font-size-sm);
+  margin-bottom: var(--space-4);
+  padding: var(--space-3);
+}
+
+.files-upload-errors ul {
+  margin: 0;
+  padding-left: var(--space-4);
+}
+
+.files-upload-field {
+  margin-bottom: var(--space-5);
+}
+
+.files-upload-field label {
+  display: block;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--space-2);
+}
+
+.files-upload-field input[type="file"] {
+  display: block;
+  font-family: inherit;
+  font-size: var(--font-size-sm);
+  width: 100%;
+}
+
+.files-upload-actions {
+  display: flex;
+  gap: var(--space-3);
+}
+
+/* ============================================================
+   Download link in file cards
+   ============================================================ */
+
+.files-card-download-link {
+  color: var(--color-accent-primary);
+  display: inline-block;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  margin-top: var(--space-2);
+  text-decoration: none;
+}
+
+.files-card-download-link:hover {
+  text-decoration: underline;
+}
