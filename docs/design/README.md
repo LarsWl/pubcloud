@@ -20,12 +20,26 @@ This directory stores formal UI/UX artifacts for the project.
 - [tokens/mvp-file-browser-tokens.md](./tokens/mvp-file-browser-tokens.md) - semantic visual tokens for the MVP file browser
 - [components/mvp-file-browser-components.md](./components/mvp-file-browser-components.md) - implementation-ready behavior specs for core UI components
 
+## Sign-in Page Design Package
+
+- [flows/auth-flow.md](./flows/auth-flow.md) - authentication sign-in / sign-out flow
+- [flows/auth-flow.svg](./flows/auth-flow.svg) - flow diagram
+- [wireframes/sign-in-page.md](./wireframes/sign-in-page.md) - sign-in page layout decision (Option A: centered card)
+- [wireframes/sign-in-wireframe-desktop.svg](./wireframes/sign-in-wireframe-desktop.svg) - desktop wireframe
+- [wireframes/sign-in-wireframe-mobile.svg](./wireframes/sign-in-wireframe-mobile.svg) - mobile wireframe
+- [wireframes/sign-in-wireframe-states.svg](./wireframes/sign-in-wireframe-states.svg) - page states board
+- [components/sign-in-form-component.md](./components/sign-in-form-component.md) - SignInForm component spec
+- [components/sign-in-form-states.svg](./components/sign-in-form-states.svg) - input and button states
+
 ## Latest Root Packages
 
 - [flows/flows-latest.md](./flows/flows-latest.md)
+- [flows/auth-flow.svg](./flows/auth-flow.svg)
 - [wireframes/wireframes-latest.md](./wireframes/wireframes-latest.md)
+- [wireframes/wireframes-latest-signin.svg](./wireframes/wireframes-latest-signin.svg)
 - [tokens/tokens-latest.md](./tokens/tokens-latest.md)
 - [components/components-latest.md](./components/components-latest.md)
+- [components/sign-in-form-states.svg](./components/sign-in-form-states.svg)
 
 ## Rules
 

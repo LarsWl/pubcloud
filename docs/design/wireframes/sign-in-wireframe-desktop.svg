@@ -1,0 +1,63 @@
+<svg width="1440" height="900" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .bg        { fill: #f5f7fb; }
+      .card      { fill: #ffffff; stroke: #d8e0ec; }
+      .text      { fill: #1f2937; font-family: Nunito, 'Noto Sans', sans-serif; }
+      .sub       { fill: #52607a; font-family: Nunito, 'Noto Sans', sans-serif; }
+      .label     { fill: #1f2937; font-family: Nunito, 'Noto Sans', sans-serif; font-weight: 600; }
+      .field     { fill: #ffffff; stroke: #d8e0ec; }
+      .btn       { fill: #2563eb; }
+      .btn-text  { fill: #ffffff; font-family: Nunito, 'Noto Sans', sans-serif; font-weight: 700; }
+      .alert-bg  { fill: #fee2e2; stroke: #fca5a5; }
+      .alert-txt { fill: #b91c1c; font-family: Nunito, 'Noto Sans', sans-serif; }
+      .check     { fill: #ffffff; stroke: #d8e0ec; }
+      .annot     { fill: #52607a; font-family: Nunito, 'Noto Sans', sans-serif; font-style: italic; }
+    </style>
+    <filter id="shadow-sm">
+      <feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="rgba(17,24,39,0.08)"/>
+    </filter>
+  </defs>
+
+  <!-- Page background -->
+  <rect class="bg" width="1440" height="900"/>
+
+  <!-- Frame label -->
+  <text class="annot" x="32" y="36" font-size="13">Desktop — Default state (1440 × 900)</text>
+
+  <!-- Sign-in card -->
+  <rect class="card" x="520" y="270" width="400" height="360" rx="14" filter="url(#shadow-sm)"/>
+
+  <!-- Brand -->
+  <text class="text" x="720" y="322" font-size="28" font-weight="700" text-anchor="middle">PubCloud</text>
+  <text class="sub"  x="720" y="344" font-size="13" text-anchor="middle">Sign in to continue</text>
+
+  <!-- Email address field -->
+  <text class="label" x="556" y="378" font-size="12">Email address</text>
+  <rect class="field" x="556" y="384" width="308" height="40" rx="6"/>
+  <text class="sub"   x="572" y="409" font-size="13">you@example.com</text>
+
+  <!-- Password field -->
+  <text class="label" x="556" y="440" font-size="12">Password</text>
+  <rect class="field" x="556" y="446" width="308" height="40" rx="6"/>
+  <text class="sub"   x="572" y="471" font-size="13">••••••••</text>
+
+  <!-- Remember me -->
+  <rect class="check" x="556" y="498" width="14" height="14" rx="3"/>
+  <text class="text"  x="576" y="511" font-size="13">Remember me</text>
+
+  <!-- Sign in button -->
+  <rect class="btn" x="556" y="524" width="308" height="44" rx="8"/>
+  <text class="btn-text" x="710" y="551" font-size="14" text-anchor="middle">Sign in</text>
+
+  <!-- Invitation-only footer -->
+  <text class="sub" x="720" y="596" font-size="12" text-anchor="middle">Access by invitation only</text>
+
+  <!-- Annotation: no registration link -->
+  <text class="annot" x="940" y="400" font-size="12">← No "Create account" link</text>
+  <text class="annot" x="940" y="418" font-size="12">  (invite-only service)</text>
+
+  <!-- Annotation: alert placement -->
+  <text class="annot" x="940" y="460" font-size="12">← Flash alert appears here</text>
+  <text class="annot" x="940" y="478" font-size="12">  (above email, inside card)</text>
+</svg>

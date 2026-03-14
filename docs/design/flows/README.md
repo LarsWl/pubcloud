@@ -25,3 +25,5 @@ Each flow file should include:
 - [flows-latest-overview.svg](./flows-latest-overview.svg) - latest accepted flow snapshot
 - [mvp-file-browser-navigation.md](./mvp-file-browser-navigation.md) - global navigation map and desktop/mobile browse flows for MVP file browser
 - [mvp-file-browser-navigation.svg](./mvp-file-browser-navigation.svg) - SVG artifact for MVP navigation decision
+- [auth-flow.md](./auth-flow.md) - authentication sign-in and sign-out flow description
+- [auth-flow.svg](./auth-flow.svg) - SVG diagram for authentication flow

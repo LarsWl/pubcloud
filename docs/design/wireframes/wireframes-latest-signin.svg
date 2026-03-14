@@ -1,0 +1,74 @@
+<svg width="1100" height="560" viewBox="0 0 1100 560" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .bg        { fill: #f5f7fb; }
+      .screen    { fill: #f5f7fb; stroke: #d8e0ec; }
+      .card      { fill: #ffffff; stroke: #d8e0ec; }
+      .text      { fill: #1f2937; font-family: Nunito, 'Noto Sans', sans-serif; }
+      .sub       { fill: #52607a; font-family: Nunito, 'Noto Sans', sans-serif; }
+      .label     { fill: #1f2937; font-family: Nunito, 'Noto Sans', sans-serif; font-weight: 600; }
+      .field     { fill: #ffffff; stroke: #d8e0ec; }
+      .btn       { fill: #2563eb; }
+      .btn-text  { fill: #ffffff; font-family: Nunito, 'Noto Sans', sans-serif; font-weight: 700; }
+      .check     { fill: #ffffff; stroke: #d8e0ec; }
+      .title     { fill: #1f2937; font-family: Nunito, 'Noto Sans', sans-serif; font-weight: 700; }
+      .frame-lbl { fill: #52607a; font-family: Nunito, 'Noto Sans', sans-serif; font-weight: 600; }
+      .alert-bg  { fill: #fee2e2; stroke: #fca5a5; }
+      .alert-txt { fill: #b91c1c; font-family: Nunito, 'Noto Sans', sans-serif; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1100" height="560"/>
+  <text class="title" x="20" y="32" font-size="18">Sign-in Page — Latest Wireframe Package</text>
+
+  <!-- ── Desktop frame ── -->
+  <text class="frame-lbl" x="290" y="62" font-size="12" text-anchor="middle">Desktop (1440 × 900)</text>
+  <rect class="screen" x="40" y="72" width="500" height="460" rx="8"/>
+  <!-- Card inside desktop frame (scaled ~0.55×) -->
+  <rect class="card" x="150" y="170" width="280" height="260" rx="10"/>
+  <text class="text" x="290" y="210" font-size="19" font-weight="700" text-anchor="middle">PubCloud</text>
+  <text class="sub"  x="290" y="228" font-size="10" text-anchor="middle">Sign in to continue</text>
+  <text class="label" x="172" y="254" font-size="9">Email address</text>
+  <rect class="field" x="172" y="259" width="216" height="28" rx="5"/>
+  <text class="sub"   x="182" y="278" font-size="10">you@example.com</text>
+  <text class="label" x="172" y="298" font-size="9">Password</text>
+  <rect class="field" x="172" y="303" width="216" height="28" rx="5"/>
+  <text class="sub"   x="182" y="322" font-size="10">••••••••</text>
+  <rect class="check" x="172" y="342" width="10" height="10" rx="2"/>
+  <text class="text"  x="186" y="352" font-size="10">Remember me</text>
+  <rect class="btn" x="172" y="363" width="216" height="32" rx="6"/>
+  <text class="btn-text" x="280" y="383" font-size="11" text-anchor="middle">Sign in</text>
+  <text class="sub" x="290" y="416" font-size="9" text-anchor="middle">Access by invitation only</text>
+
+  <!-- ── Mobile frame ── -->
+  <text class="frame-lbl" x="690" y="62" font-size="12" text-anchor="middle">Mobile (390 × 844)</text>
+  <!-- Phone outline -->
+  <rect class="screen" x="610" y="72" width="160" height="330" rx="12"/>
+  <!-- Card inside phone -->
+  <rect class="card" x="622" y="130" width="136" height="240" rx="8"/>
+  <text class="text" x="690" y="158" font-size="13" font-weight="700" text-anchor="middle">PubCloud</text>
+  <text class="sub"  x="690" y="172" font-size="8" text-anchor="middle">Sign in to continue</text>
+  <text class="label" x="634" y="192" font-size="8">Email address</text>
+  <rect class="field" x="634" y="196" width="112" height="22" rx="4"/>
+  <text class="sub"   x="641" y="212" font-size="8">you@example.com</text>
+  <text class="label" x="634" y="228" font-size="8">Password</text>
+  <rect class="field" x="634" y="232" width="112" height="22" rx="4"/>
+  <text class="sub"   x="641" y="248" font-size="8">••••••••</text>
+  <rect class="check" x="634" y="263" width="8" height="8" rx="2"/>
+  <text class="text"  x="645" y="271" font-size="8">Remember me</text>
+  <rect class="btn" x="634" y="280" width="112" height="26" rx="5"/>
+  <text class="btn-text" x="690" y="297" font-size="9" text-anchor="middle">Sign in</text>
+  <text class="sub" x="690" y="322" font-size="7" text-anchor="middle">Invitation only</text>
+
+  <!-- ── Alert state callout (bottom) ── -->
+  <text class="frame-lbl" x="290" y="552" font-size="11" text-anchor="middle">Alert state: flash banner renders above email field, inside card</text>
+  <rect class="alert-bg" x="150" y="540" width="280" height="28" rx="5"/>
+  <text class="alert-txt" x="290" y="559" font-size="10" text-anchor="middle">Invalid email or password.</text>
+
+  <!-- Spec notes -->
+  <text class="sub" x="820" y="420" font-size="10">Card: 400 × 360 px desktop</text>
+  <text class="sub" x="820" y="436" font-size="10">Card: 342 × 360 px mobile</text>
+  <text class="sub" x="820" y="452" font-size="10">Tokens: --radius-lg, --shadow-sm</text>
+  <text class="sub" x="820" y="468" font-size="10">Button: --color-accent-primary</text>
+  <text class="sub" x="820" y="484" font-size="10">No registration link</text>
+</svg>

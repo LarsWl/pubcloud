@@ -1,0 +1,97 @@
+<svg width="960" height="380" viewBox="0 0 960 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .bg        { fill: #f5f7fb; }
+      .text      { fill: #1f2937; font-family: Nunito, 'Noto Sans', sans-serif; }
+      .sub       { fill: #52607a; font-family: Nunito, 'Noto Sans', sans-serif; }
+      .label     { fill: #1f2937; font-family: Nunito, 'Noto Sans', sans-serif; font-weight: 600; }
+      .field     { fill: #ffffff; stroke: #d8e0ec; }
+      .field-foc { fill: #ffffff; stroke: #2563eb; stroke-width: 1.5; }
+      .field-err { fill: #ffffff; stroke: #b91c1c; stroke-width: 1.5; }
+      .field-ok  { fill: #ffffff; stroke: #d8e0ec; }
+      .btn-pri   { fill: #2563eb; }
+      .btn-mut   { fill: #eef2f8; stroke: #d8e0ec; }
+      .btn-text  { fill: #ffffff; font-family: Nunito, 'Noto Sans', sans-serif; font-weight: 700; }
+      .btn-sub   { fill: #52607a; font-family: Nunito, 'Noto Sans', sans-serif; font-weight: 600; }
+      .err-text  { fill: #b91c1c; font-family: Nunito, 'Noto Sans', sans-serif; }
+      .title     { fill: #1f2937; font-family: Nunito, 'Noto Sans', sans-serif; font-weight: 700; }
+      .col-lbl   { fill: #52607a; font-family: Nunito, 'Noto Sans', sans-serif; font-weight: 600; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="960" height="380"/>
+  <text class="title" x="16" y="28" font-size="15">SignInForm — Input and Button States</text>
+
+  <!-- Column headers -->
+  <text class="col-lbl" x="80"  y="56" font-size="11" text-anchor="middle">Empty / Default</text>
+  <text class="col-lbl" x="260" y="56" font-size="11" text-anchor="middle">Focused</text>
+  <text class="col-lbl" x="440" y="56" font-size="11" text-anchor="middle">Filled</text>
+  <text class="col-lbl" x="620" y="56" font-size="11" text-anchor="middle">Error</text>
+  <text class="col-lbl" x="820" y="56" font-size="11" text-anchor="middle">Button States</text>
+
+  <!-- ── Row: Email field states ── -->
+  <text class="label" x="20" y="90" font-size="10">Email address</text>
+  <text class="label" x="200" y="90" font-size="10">Email address</text>
+  <text class="label" x="380" y="90" font-size="10">Email address</text>
+  <text class="label" x="560" y="90" font-size="10">Email address</text>
+
+  <!-- Empty -->
+  <rect class="field" x="20" y="96" width="120" height="34" rx="5"/>
+  <text class="sub" x="32" y="118" font-size="11">Placeholder text</text>
+
+  <!-- Focused (accent border) -->
+  <rect class="field-foc" x="200" y="96" width="120" height="34" rx="5"/>
+  <text class="sub" x="212" y="118" font-size="11">Placeholder text</text>
+  <!-- Focus ring indicator -->
+  <rect x="198" y="94" width="124" height="38" rx="7" fill="none" stroke="#2563eb" stroke-width="0.5" stroke-dasharray="3,2"/>
+  <text class="sub" x="212" y="148" font-size="9">2px accent border</text>
+
+  <!-- Filled -->
+  <rect class="field-ok" x="380" y="96" width="120" height="34" rx="5"/>
+  <text class="text" x="392" y="118" font-size="11">user@example.com</text>
+
+  <!-- Error -->
+  <rect class="field-err" x="560" y="96" width="120" height="34" rx="5"/>
+  <text class="text" x="572" y="118" font-size="11">user@example.com</text>
+  <text class="err-text" x="560" y="144" font-size="10">Invalid email or password.</text>
+
+  <!-- ── Row: Password field states ── -->
+  <text class="label" x="20" y="174" font-size="10">Password</text>
+  <text class="label" x="200" y="174" font-size="10">Password</text>
+  <text class="label" x="380" y="174" font-size="10">Password</text>
+  <text class="label" x="560" y="174" font-size="10">Password</text>
+
+  <!-- Empty -->
+  <rect class="field" x="20" y="180" width="120" height="34" rx="5"/>
+  <text class="sub" x="32" y="202" font-size="11">••••••••</text>
+
+  <!-- Focused -->
+  <rect class="field-foc" x="200" y="180" width="120" height="34" rx="5"/>
+  <text class="sub" x="212" y="202" font-size="11">••••••••</text>
+
+  <!-- Filled -->
+  <rect class="field-ok" x="380" y="180" width="120" height="34" rx="5"/>
+  <text class="text" x="392" y="202" font-size="11">••••••••••••</text>
+
+  <!-- Error -->
+  <rect class="field-err" x="560" y="180" width="120" height="34" rx="5"/>
+  <text class="text" x="572" y="202" font-size="11">••••••••</text>
+
+  <!-- ── Button States ── -->
+  <text class="label" x="760" y="90" font-size="10">Default</text>
+  <rect class="btn-pri" x="720" y="96" width="160" height="36" rx="7"/>
+  <text class="btn-text" x="800" y="118" font-size="12" text-anchor="middle">Sign in</text>
+
+  <text class="label" x="760" y="150" font-size="10">Loading / submitting</text>
+  <rect class="btn-mut" x="720" y="156" width="160" height="36" rx="7"/>
+  <text class="btn-sub" x="800" y="178" font-size="12" text-anchor="middle">Signing in…</text>
+  <text class="sub" x="720" y="208" font-size="9">disabled, cursor: not-allowed</text>
+
+  <!-- ── Accessibility notes ── -->
+  <text class="title" x="16" y="270" font-size="13">Accessibility Notes</text>
+  <text class="sub" x="16" y="290" font-size="11">• All inputs need &lt;label for&gt; wiring — do not use placeholder as sole label</text>
+  <text class="sub" x="16" y="308" font-size="11">• Form must be submittable via Enter key</text>
+  <text class="sub" x="16" y="326" font-size="11">• Flash alert rendered as &lt;div role="alert"&gt; for screen reader announcement</text>
+  <text class="sub" x="16" y="344" font-size="11">• Minimum touch target 44 × 44 px on mobile (button already 44px height)</text>
+  <text class="sub" x="16" y="362" font-size="11">• Focus ring must be visible (browser default preserved or custom 2px accent outline)</text>
+</svg>

@@ -1,0 +1,68 @@
+<svg width="900" height="400" viewBox="0 0 900 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .bg     { fill: #f5f7fb; }
+      .box    { fill: #eef2f8; stroke: #d8e0ec; }
+      .box-ok { fill: #dbeafe; stroke: #93c5fd; }
+      .text   { fill: #1f2937; font-family: Nunito, 'Noto Sans', sans-serif; }
+      .sub    { fill: #52607a; font-family: Nunito, 'Noto Sans', sans-serif; }
+      .line   { stroke: #52607a; stroke-width: 1.5; fill: none; }
+      .title  { fill: #1f2937; font-family: Nunito, 'Noto Sans', sans-serif; font-weight: 700; }
+      .lbl    { fill: #52607a; font-family: Nunito, 'Noto Sans', sans-serif; font-size: 11px; }
+    </style>
+    <marker id="arr" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#52607a"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="900" height="400"/>
+  <text class="title" x="20" y="32" font-size="16">Authentication Flow — Sign in</text>
+
+  <!-- Node 1: Unauthenticated visit -->
+  <rect class="box" x="20" y="150" width="148" height="50" rx="6"/>
+  <text class="text" x="94" y="171" font-size="12" text-anchor="middle">Unauthenticated</text>
+  <text class="text" x="94" y="187" font-size="12" text-anchor="middle">visit / redirect</text>
+
+  <!-- Arrow 1→2 -->
+  <path class="line" d="M168,175 L228,175" marker-end="url(#arr)"/>
+
+  <!-- Node 2: Sign-in form -->
+  <rect class="box" x="228" y="150" width="148" height="50" rx="6"/>
+  <text class="text" x="302" y="168" font-size="12" text-anchor="middle">GET /users/sign_in</text>
+  <text class="sub"  x="302" y="186" font-size="11" text-anchor="middle">Sign-in form</text>
+
+  <!-- Arrow 2→form submit (POST) -->
+  <path class="line" d="M376,175 L436,175" marker-end="url(#arr)"/>
+  <text class="lbl" x="388" y="168">POST</text>
+
+  <!-- Diamond: Valid credentials? -->
+  <!-- Points: center (500,175), half-w=52, half-h=36 -->
+  <polygon points="500,139 552,175 500,211 448,175" fill="#eef2f8" stroke="#d8e0ec"/>
+  <text class="text" x="500" y="171" font-size="11" text-anchor="middle">Valid</text>
+  <text class="text" x="500" y="185" font-size="11" text-anchor="middle">credentials?</text>
+
+  <!-- Arrow Yes → Dashboard -->
+  <path class="line" d="M552,175 L612,175" marker-end="url(#arr)"/>
+  <text class="lbl" x="560" y="168">Yes</text>
+
+  <!-- Node 3: Files / Dashboard -->
+  <rect class="box-ok" x="612" y="150" width="148" height="50" rx="6"/>
+  <text class="text" x="686" y="168" font-size="12" text-anchor="middle">Redirect to</text>
+  <text class="text" x="686" y="186" font-size="12" text-anchor="middle">Files / Dashboard</text>
+
+  <!-- Arrow No ↓ -->
+  <path class="line" d="M500,211 L500,290" marker-end="url(#arr)"/>
+  <text class="lbl" x="508" y="258">No</text>
+
+  <!-- Node 4: Sign in + alert -->
+  <rect class="box" x="426" y="290" width="148" height="50" rx="6"/>
+  <text class="text" x="500" y="311" font-size="12" text-anchor="middle">Re-render form</text>
+  <text class="sub"  x="500" y="329" font-size="11" text-anchor="middle">+ flash alert</text>
+
+  <!-- Feedback arrow: Node 4 → Node 2 (user retries) -->
+  <path class="line" d="M426,315 L302,315 L302,200" marker-end="url(#arr)"/>
+  <text class="lbl" x="340" y="330">User retries</text>
+
+  <!-- Sign-out flow annotation -->
+  <text class="sub" x="20" y="370" font-size="11">Sign out: DELETE /users/sign_out → redirect to GET /users/sign_in</text>
+</svg>
