@@ -279,13 +279,18 @@
 }
 
 .files-button {
+  align-items: center;
   border: 0;
   border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
   font-family: inherit;
   font-size: 13px;
   font-weight: var(--font-weight-semibold);
+  justify-content: center;
   min-height: 36px;
   padding: 0 var(--space-4);
+  text-decoration: none;
 }
 
 .files-button:disabled {
@@ -364,7 +369,7 @@
   background: var(--color-surface-panel);
   border: 1px solid var(--color-border-default);
   border-radius: var(--radius-md);
-  min-height: 150px;
+  min-height: 155px;
   padding: var(--space-4);
   position: relative;
   transition: border-color var(--motion-fast) var(--ease-standard), box-shadow var(--motion-fast) var(--ease-standard);
@@ -786,6 +791,21 @@
     margin: var(--space-2);
     border-radius: var(--radius-md);
   }
+
+  .files-card-download-link {
+    display: none;
+  }
+
+  .files-upload-layout {
+    align-items: stretch;
+    min-height: auto;
+    padding: var(--space-4) var(--space-3);
+  }
+
+  .files-upload-panel {
+    max-width: 100%;
+    padding: var(--space-5);
+  }
 }
 
 /* ============================================================
@@ -793,8 +813,10 @@
    ============================================================ */
 
 .files-upload-layout {
+  align-items: center;
   display: flex;
   justify-content: center;
+  min-height: calc(100vh - 64px);
   padding: var(--space-5) var(--space-4);
 }
 
@@ -821,7 +843,8 @@
 }
 
 .files-upload-errors {
-  background: #ffe9ea;
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
   border-radius: var(--radius-sm);
   color: var(--color-feedback-danger);
   font-size: var(--font-size-sm);
@@ -846,10 +869,30 @@
 }
 
 .files-upload-field input[type="file"] {
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-sm);
   display: block;
   font-family: inherit;
   font-size: var(--font-size-sm);
+  min-height: 44px;
+  padding: 0 var(--space-3);
   width: 100%;
+}
+
+.files-upload-field input[type="file"]::file-selector-button {
+  background: var(--color-surface-panel);
+  border: 0;
+  border-right: 1px solid var(--color-border-default);
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  height: 44px;
+  margin-right: var(--space-3);
+  padding: 0 var(--space-4);
 }
 
 .files-upload-actions {
@@ -865,9 +908,13 @@
   color: var(--color-accent-primary);
   display: inline-block;
   font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-semibold);
   margin-top: var(--space-2);
   text-decoration: none;
+}
+
+.files-card-download-link::before {
+  content: "↓ ";
 }
 
 .files-card-download-link:hover {
