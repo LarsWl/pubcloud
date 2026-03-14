@@ -1,47 +1,85 @@
 class FilesController < ApplicationController
   before_action :authenticate_user!
 
-  FILE_CARDS = [
-    { id: "trip-italy", name: "Trip-Italy", kind: :folder, meta: "Folder" },
-    { id: "img-2241", name: "IMG_2241.jpg", kind: :file, meta: "2.4 MB", content_type: "image/jpeg", modified_on: "2026-03-01" },
-    { id: "img-2242", name: "IMG_2242.jpg", kind: :file, meta: "2.1 MB", content_type: "image/jpeg", modified_on: "2026-03-01" },
-    { id: "img-2243", name: "IMG_2243.jpg", kind: :file, meta: "2.8 MB", content_type: "image/jpeg", modified_on: "2026-03-01" },
-    { id: "img-2244", name: "IMG_2244.jpg", kind: :file, meta: "2.3 MB", content_type: "image/jpeg", modified_on: "2026-03-01" },
-    { id: "family-2025", name: "Family-2025", kind: :folder, meta: "Folder" },
-    { id: "img-2288", name: "IMG_2288.jpg", kind: :file, meta: "1.9 MB", content_type: "image/jpeg", modified_on: "2026-02-27" },
-    { id: "img-2290", name: "IMG_2290.jpg", kind: :file, meta: "2.2 MB", content_type: "image/jpeg", modified_on: "2026-02-27" },
-    { id: "img-2291", name: "IMG_2291.jpg", kind: :file, meta: "2.0 MB", content_type: "image/jpeg", modified_on: "2026-02-27" },
-    { id: "img-2292", name: "IMG_2292.jpg", kind: :file, meta: "2.5 MB", content_type: "image/jpeg", modified_on: "2026-02-27" }
-  ].freeze
-
-  SELECTED_CARD_IDS = %w[img-2242 img-2243].freeze
-
-  BASE_TREE = [
-    { label: "Home", depth: 0, active: true },
-    { label: "Family", depth: 0 },
-    { label: "Photos", depth: 1 },
-    { label: "Videos", depth: 1 },
-    { label: "Work", depth: 0 },
-    { label: "Receipts", depth: 1 },
-    { label: "Archive", depth: 0 }
-  ].freeze
-
-  FORBIDDEN_TREE = [
-    { label: "Home", depth: 0 },
-    { label: "Family", depth: 0 },
-    { label: "Photos", depth: 1 },
-    { label: "Private archive (forbidden)", depth: 1, active: true, forbidden: true }
-  ].freeze
-
   def index
-    @state = params[:state]
-    @selected_state = @state == "selected"
-    @forbidden_state = @state == "forbidden"
+    resolve_current_folder
+    return if @forbidden_state
 
-    @breadcrumbs = @forbidden_state ? [ "Home", "Family", "Private archive" ] : [ "Home", "Family", "Photos" ]
-    @folder_tree = @forbidden_state ? FORBIDDEN_TREE : BASE_TREE
-    @cards = FILE_CARDS
-    @selected_card_ids = @selected_state ? SELECTED_CARD_IDS : []
-    @details_card = @cards.find { |card| card[:id] == SELECTED_CARD_IDS.first }
+    @cards             = build_cards(@current_folder)
+    @breadcrumbs       = build_breadcrumbs(@current_folder)
+    @folder_tree       = build_folder_tree(@current_folder)
+    @selected_card_ids = []
+    @selected_state    = false
+    @details_card      = nil
+  end
+
+  private
+
+  def resolve_current_folder
+    @current_folder = nil
+    return if params[:folder_id].blank?
+
+    @current_folder = Folder.active.owned_by(current_user).find_by(id: params[:folder_id])
+    if @current_folder.nil?
+      @forbidden_state   = true
+      @breadcrumbs       = [ "Home" ]
+      @folder_tree       = build_folder_tree(nil)
+      @cards             = []
+      @selected_card_ids = []
+      @selected_state    = false
+      @details_card      = nil
+    end
+  end
+
+  def build_cards(folder)
+    StoredFile
+      .accessible_by(current_user)
+      .in_folder(folder&.id)
+      .with_attached_file
+      .order(:name)
+      .map { |f| StoredFileCard.new(f).to_h }
+  end
+
+  def build_breadcrumbs(folder)
+    return [ "Home" ] if folder.nil?
+
+    path, current = [], folder
+    while current
+      path.unshift(current.name)
+      current = current.parent
+    end
+    [ "Home" ] + path
+  end
+
+  def build_folder_tree(current_folder)
+    active_path_ids = ancestor_ids(current_folder)
+    root_folders    = Folder.active.owned_by(current_user).at_root.order(:name)
+    home_node       = { label: "Home", depth: 0, active: current_folder.nil?, id: nil }
+
+    folder_nodes = root_folders.flat_map do |root|
+      is_active = current_folder&.id == root.id
+      nodes     = [ { label: root.name, depth: 0, active: is_active, id: root.id } ]
+
+      if is_active || active_path_ids.include?(root.id)
+        children = Folder.active.owned_by(current_user).in_folder(root.id).order(:name)
+        nodes += children.map do |child|
+          { label: child.name, depth: 1, active: current_folder&.id == child.id, id: child.id }
+        end
+      end
+      nodes
+    end
+
+    [ home_node ] + folder_nodes
+  end
+
+  def ancestor_ids(folder)
+    return [] if folder.nil?
+
+    ids, current = [], folder.parent
+    while current
+      ids << current.id
+      current = current.parent
+    end
+    ids
   end
 end

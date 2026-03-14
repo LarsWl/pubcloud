@@ -17,6 +17,7 @@ This directory captures the initial architectural baseline for the personal clou
 | 2026-03-14-001 | 2026-03-14 | decided | [HTML-first interface strategy for MVP with deferred full REST API implementation](./2026-03-14-001-html-first-interface-and-defer-rest-api-implementation.md) |
 | 2026-03-14-002 | 2026-03-14 | decided | [Feature-oriented Stimulus structure and internal UI endpoint template for HTML-first MVP](./2026-03-14-002-html-first-stimulus-structure-and-ui-endpoints-template.md) |
 | 2026-03-14-003 | 2026-03-14 | decided | [MVP file browser visual direction and navigation architecture](./2026-03-14-003-mvp-file-browser-visual-and-navigation-architecture.md) |
+| 2026-03-14-004 | 2026-03-14 | decided | [Separate Folder model and real DB data in FilesController](./2026-03-14-004-folder-model-and-real-file-browser-data.md) |
 
 ## Notes
 

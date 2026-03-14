@@ -1,5 +1,6 @@
 '
-' Scope: current Rails domain entities for authentication, invitation flow, and file ACL metadata.
+' Scope: current Rails domain entities for authentication, invitation flow, file ACL metadata,
+'        and folder hierarchy.
 '
 @startuml
 title MVP Domain Model
@@ -33,9 +34,18 @@ class AuditEvent {
   metadata : jsonb
 }
 
+class Folder {
+  id : bigint
+  owner_id : bigint
+  parent_id : bigint
+  name : string
+  deleted_at : datetime
+}
+
 class StoredFile {
   id : bigint
   owner_id : bigint
+  folder_id : bigint
   name : string
   deleted_at : datetime
 }
@@ -58,6 +68,10 @@ class ActiveStorageBlob {
 User "1" -- "0..*" Invitation : invited_by
 User "1" -- "0..*" AuditEvent : actor
 Invitation "1" -- "0..*" AuditEvent : auditable
+
+User "1" -- "0..*" Folder : owns
+Folder "0..1" -- "0..*" Folder : parent / subfolders
+Folder "0..1" -- "0..*" StoredFile : contains
 
 User "1" -- "0..*" StoredFile : owns
 StoredFile "1" -- "0..*" FileGrant : grants

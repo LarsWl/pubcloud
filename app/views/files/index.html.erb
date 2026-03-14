@@ -48,7 +48,7 @@
             <% node_classes << "is-active" if node[:active] %>
             <% node_classes << "is-forbidden" if node[:forbidden] %>
             <li role="treeitem" aria-selected="<%= node[:active] ? "true" : "false" %>">
-              <span class="<%= node_classes.join(" ") %>"><%= node[:label] %></span>
+              <%= link_to node[:label], node[:id] ? files_path(folder_id: node[:id]) : files_path, class: node_classes.join(" ") %>
             </li>
           <% end %>
         </ul>
@@ -131,7 +131,7 @@
             <% node_classes = [ "files-tree-item", "depth-#{node[:depth]}" ] %>
             <% node_classes << "is-active" if node[:active] %>
             <% node_classes << "is-forbidden" if node[:forbidden] %>
-            <li><span class="<%= node_classes.join(" ") %>"><%= node[:label] %></span></li>
+            <li><%= link_to node[:label], node[:id] ? files_path(folder_id: node[:id]) : files_path, class: node_classes.join(" ") %></li>
           <% end %>
         </ul>
         <label for="files-mobile-drawer-toggle" class="files-drawer-close">Close drawer</label>

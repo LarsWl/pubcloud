@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_13_203316) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_14_000002) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -70,6 +70,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_13_203316) do
     t.index ["user_id"], name: "index_file_grants_on_user_id"
   end
 
+  create_table "folders", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.datetime "deleted_at"
+    t.string "name", null: false
+    t.bigint "owner_id", null: false
+    t.bigint "parent_id"
+    t.datetime "updated_at", null: false
+    t.index ["owner_id"], name: "index_folders_on_owner_id"
+    t.index ["parent_id", "deleted_at"], name: "index_folders_on_parent_id_and_deleted_at"
+  end
+
   create_table "invitations", force: :cascade do |t|
     t.datetime "accepted_at"
     t.datetime "created_at", null: false
@@ -87,10 +98,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_13_203316) do
   create_table "stored_files", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.datetime "deleted_at"
+    t.bigint "folder_id"
     t.string "name", null: false
     t.bigint "owner_id", null: false
     t.datetime "updated_at", null: false
     t.index ["deleted_at"], name: "index_stored_files_on_deleted_at"
+    t.index ["folder_id", "deleted_at"], name: "index_stored_files_on_folder_id_and_deleted_at"
     t.index ["owner_id", "created_at"], name: "index_stored_files_on_owner_id_and_created_at"
     t.index ["owner_id"], name: "index_stored_files_on_owner_id"
   end
@@ -113,6 +126,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_13_203316) do
   add_foreign_key "audit_events", "users", column: "actor_id"
   add_foreign_key "file_grants", "stored_files"
   add_foreign_key "file_grants", "users"
+  add_foreign_key "folders", "folders", column: "parent_id"
+  add_foreign_key "folders", "users", column: "owner_id"
   add_foreign_key "invitations", "users", column: "invited_by_id"
+  add_foreign_key "stored_files", "folders"
   add_foreign_key "stored_files", "users", column: "owner_id"
 end

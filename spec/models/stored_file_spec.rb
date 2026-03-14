@@ -67,6 +67,28 @@ RSpec.describe StoredFile, type: :model do
     end
   end
 
+  describe "folder association" do
+    let(:folder) { Folder.create!(owner: owner, name: "Docs") }
+
+    it "belongs to folder optionally" do
+      file_in_folder = described_class.create!(owner: owner, name: "doc.txt", folder: folder)
+      file_at_root   = described_class.create!(owner: owner, name: "root.txt")
+
+      expect(file_in_folder.folder).to eq(folder)
+      expect(file_at_root.folder).to be_nil
+    end
+
+    it ".in_folder returns files in the given folder" do
+      in_folder = described_class.create!(owner: owner, name: "in.txt", folder: folder)
+      at_root   = described_class.create!(owner: owner, name: "root.txt")
+
+      expect(described_class.in_folder(folder.id)).to include(in_folder)
+      expect(described_class.in_folder(folder.id)).not_to include(at_root)
+      expect(described_class.in_folder(nil)).to include(at_root)
+      expect(described_class.in_folder(nil)).not_to include(in_folder)
+    end
+  end
+
   describe "access checks" do
     it "allows owner and granted users to view" do
       stored_file = described_class.create!(owner: owner, name: "doc.txt")

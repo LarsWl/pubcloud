@@ -3,6 +3,7 @@ class StoredFile < ApplicationRecord
   RECOVERY_WINDOW = 30.days
 
   belongs_to :owner, class_name: "User", inverse_of: :owned_files
+  belongs_to :folder, optional: true
 
   has_one_attached :file
 
@@ -12,8 +13,9 @@ class StoredFile < ApplicationRecord
   validates :name, presence: true, length: { maximum: 255 }
   validate :file_size_within_limit
 
-  scope :active, -> { where(deleted_at: nil) }
-  scope :deleted, -> { where.not(deleted_at: nil) }
+  scope :active,    -> { where(deleted_at: nil) }
+  scope :deleted,   -> { where.not(deleted_at: nil) }
+  scope :in_folder, ->(id) { where(folder_id: id) }
   scope :accessible_by, lambda { |user|
     return none unless user
 
