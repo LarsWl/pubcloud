@@ -42,12 +42,12 @@
     <div class="files-layout <%= "is-selected-state" if @selected_state %>">
       <aside class="files-sidebar" aria-label="Folders">
         <p class="files-sidebar-title">Folders</p>
-        <ul class="files-tree" role="tree" aria-label="Folder tree">
+        <ul class="files-tree" role="tree" aria-label="Folder tree" data-controller="folder-tree">
           <% @folder_tree.each do |node| %>
             <% node_classes = [ "files-tree-item", "depth-#{node[:depth]}" ] %>
             <% node_classes << "is-active" if node[:active] %>
             <% node_classes << "is-forbidden" if node[:forbidden] %>
-            <li role="treeitem" aria-selected="<%= node[:active] ? "true" : "false" %>">
+            <li role="treeitem" aria-selected="<%= node[:active] ? "true" : "false" %>" data-action="mouseenter->folder-tree#hoverOn mouseleave->folder-tree#hoverOff">
               <%= link_to node[:label], node[:id] ? files_path(folder_id: node[:id]) : files_path, class: node_classes.join(" ") %>
             </li>
           <% end %>
@@ -126,12 +126,12 @@
       <aside class="files-mobile-drawer" aria-label="Mobile folders drawer">
         <h2>Folders</h2>
         <p>Choose location</p>
-        <ul class="files-tree">
+        <ul class="files-tree" data-controller="folder-tree">
           <% @folder_tree.each do |node| %>
             <% node_classes = [ "files-tree-item", "depth-#{node[:depth]}" ] %>
             <% node_classes << "is-active" if node[:active] %>
             <% node_classes << "is-forbidden" if node[:forbidden] %>
-            <li><%= link_to node[:label], node[:id] ? files_path(folder_id: node[:id]) : files_path, class: node_classes.join(" ") %></li>
+            <li data-action="mouseenter->folder-tree#hoverOn mouseleave->folder-tree#hoverOff"><%= link_to node[:label], node[:id] ? files_path(folder_id: node[:id]) : files_path, class: node_classes.join(" ") %></li>
           <% end %>
         </ul>
         <label for="files-mobile-drawer-toggle" class="files-drawer-close">Close drawer</label>

@@ -1,4 +1,4 @@
-<svg width="1200" height="700" viewBox="0 0 1200 700" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="1200" height="780" viewBox="0 0 1200 780" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <style>
       .bg { fill: #f5f7fb; }
@@ -8,13 +8,19 @@
       .sub { fill: #52607a; font-family: Nunito, 'Noto Sans', sans-serif; }
       .accent { fill: #2563eb; }
       .accent-soft { fill: #dbeafe; }
+      .muted { fill: #eef2f8; }
       .danger-soft { fill: #fee2e2; }
+      .danger-text { fill: #b91c1c; font-family: Nunito, 'Noto Sans', sans-serif; }
     </style>
   </defs>
 
-  <rect class="bg" x="0" y="0" width="1200" height="700"/>
+  <!-- Background -->
+  <rect class="bg" x="0" y="0" width="1200" height="780"/>
   <text class="title" x="24" y="38" font-size="24">Components Latest: Key States Board</text>
 
+  <!-- ── Row 1: AppTopBar (left) + FolderSidebarTree (right) ── -->
+
+  <!-- AppTopBar -->
   <rect class="panel" x="24" y="56" width="560" height="170" rx="12"/>
   <text class="title" x="44" y="86" font-size="17">AppTopBar</text>
   <rect class="panel" x="44" y="98" width="520" height="108" rx="10"/>
@@ -23,43 +29,73 @@
   <text class="text" x="186" y="126" font-size="14" font-weight="700">Files</text>
   <text class="text" x="246" y="129" font-size="14">Shared</text>
   <text class="text" x="318" y="129" font-size="14">Admin</text>
-  <text class="sub" x="62" y="160" font-size="12">State: active section</text>
+  <text class="sub" x="62" y="160" font-size="12">State: active section (Files)</text>
 
-  <rect class="panel" x="616" y="56" width="560" height="170" rx="12"/>
+  <!-- FolderSidebarTree — expanded to show all 4 states -->
+  <rect class="panel" x="616" y="56" width="560" height="230" rx="12"/>
   <text class="title" x="636" y="86" font-size="17">FolderSidebarTree</text>
-  <rect class="panel" x="636" y="98" width="520" height="108" rx="10"/>
-  <text class="text" x="656" y="125" font-size="13" font-weight="700">Home</text>
-  <text class="text" x="656" y="147" font-size="13">Family</text>
-  <rect class="accent-soft" x="648" y="154" width="490" height="28" rx="8"/>
-  <text class="text" x="668" y="173" font-size="13" font-weight="700">Photos (selected)</text>
 
-  <rect class="panel" x="24" y="246" width="560" height="200" rx="12"/>
-  <text class="title" x="44" y="276" font-size="17">FileCard</text>
-  <rect class="panel" x="44" y="294" width="160" height="132" rx="10"/>
-  <text class="text" x="60" y="360" font-size="13" font-weight="700">Default</text>
-  <rect x="222" y="294" width="160" height="132" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
-  <text class="text" x="238" y="360" font-size="13" font-weight="700">Selected</text>
-  <rect class="panel" x="400" y="294" width="160" height="132" rx="10"/>
-  <rect class="danger-soft" x="400" y="294" width="160" height="132" rx="10"/>
-  <text class="text" x="416" y="360" font-size="13" font-weight="700">Forbidden</text>
+  <!-- 2×2 state grid inside inner panel -->
+  <rect class="panel" x="636" y="98" width="520" height="168" rx="10"/>
 
-  <rect class="panel" x="616" y="246" width="560" height="200" rx="12"/>
-  <text class="title" x="636" y="276" font-size="17">SelectionActionBar</text>
-  <rect class="accent" x="636" y="302" width="520" height="44" rx="10"/>
-  <text x="656" y="330" font-size="13" font-weight="700" fill="#ffffff" font-family="Nunito, 'Noto Sans', sans-serif">2 selected | Download | Move | Remove</text>
-  <text class="sub" x="636" y="370" font-size="12">State: active bulk mode</text>
+  <!-- Column headers -->
+  <text class="sub" x="648" y="118" font-size="11">Default</text>
+  <text class="sub" x="900" y="118" font-size="11">Hover</text>
+  <text class="sub" x="648" y="176" font-size="11">Active / Selected</text>
+  <text class="sub" x="900" y="176" font-size="11">Forbidden</text>
 
-  <rect class="panel" x="24" y="466" width="560" height="208" rx="12"/>
-  <text class="title" x="44" y="496" font-size="17">StatePanel</text>
-  <rect class="danger-soft" x="44" y="512" width="520" height="142" rx="12"/>
-  <text class="title" x="216" y="572" font-size="22">Access denied</text>
-  <text class="sub" x="178" y="596" font-size="12">State: forbidden with safe exit actions</text>
+  <!-- Row 1 Col 1 — Default -->
+  <text class="text" x="656" y="145" font-size="13">Home</text>
 
-  <rect class="panel" x="616" y="466" width="560" height="208" rx="12"/>
-  <text class="title" x="636" y="496" font-size="17">MobileBottomTabs + FolderDrawer</text>
-  <rect class="panel" x="636" y="520" width="520" height="64" rx="10"/>
-  <rect class="accent-soft" x="760" y="532" width="76" height="40" rx="10"/>
-  <text class="text" x="786" y="557" font-size="12" font-weight="700">Files</text>
-  <rect class="panel" x="636" y="590" width="270" height="74" rx="10"/>
-  <text class="sub" x="652" y="626" font-size="12">Drawer open state preview</text>
+  <!-- Row 1 Col 2 — Hover (surface-muted background) -->
+  <rect class="muted" x="890" y="127" width="220" height="28" rx="6"/>
+  <text class="text" x="902" y="145" font-size="13">Archive</text>
+
+  <!-- Row 2 Col 1 — Active (accent-soft background, semibold) -->
+  <rect class="accent-soft" x="638" y="187" width="220" height="28" rx="6"/>
+  <text class="text" x="650" y="205" font-size="13" font-weight="700">Photos</text>
+
+  <!-- Row 2 Col 2 — Forbidden (danger-soft background, danger text) -->
+  <rect class="danger-soft" x="890" y="187" width="220" height="28" rx="6"/>
+  <text class="danger-text" x="902" y="205" font-size="13" font-weight="700">Restricted</text>
+
+  <text class="sub" x="636" y="244" font-size="11">Hover → surface-muted bg  |  Active → accent-soft bg  |  Forbidden → danger-soft bg. All via CSS; Stimulus adds .is-hovered on &lt;li&gt;.</text>
+
+  <!-- ── Row 2: FileCard (left) + SelectionActionBar (right) ── -->
+
+  <!-- FileCard -->
+  <rect class="panel" x="24" y="306" width="560" height="200" rx="12"/>
+  <text class="title" x="44" y="336" font-size="17">FileCard</text>
+  <rect class="panel" x="44" y="354" width="160" height="132" rx="10"/>
+  <text class="text" x="60" y="420" font-size="13" font-weight="700">Default</text>
+  <rect x="222" y="354" width="160" height="132" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text class="text" x="238" y="420" font-size="13" font-weight="700">Selected</text>
+  <rect class="panel" x="400" y="354" width="160" height="132" rx="10"/>
+  <rect class="danger-soft" x="400" y="354" width="160" height="132" rx="10"/>
+  <text class="text" x="416" y="420" font-size="13" font-weight="700">Forbidden</text>
+
+  <!-- SelectionActionBar -->
+  <rect class="panel" x="616" y="306" width="560" height="200" rx="12"/>
+  <text class="title" x="636" y="336" font-size="17">SelectionActionBar</text>
+  <rect class="accent" x="636" y="362" width="520" height="44" rx="10"/>
+  <text x="656" y="390" font-size="13" font-weight="700" fill="#ffffff" font-family="Nunito, 'Noto Sans', sans-serif">2 selected | Download | Move | Remove</text>
+  <text class="sub" x="636" y="430" font-size="12">State: active bulk mode</text>
+
+  <!-- ── Row 3: StatePanel (left) + MobileBottomTabs + FolderDrawer (right) ── -->
+
+  <!-- StatePanel -->
+  <rect class="panel" x="24" y="526" width="560" height="208" rx="12"/>
+  <text class="title" x="44" y="556" font-size="17">StatePanel</text>
+  <rect class="danger-soft" x="44" y="572" width="520" height="142" rx="12"/>
+  <text class="title" x="216" y="632" font-size="22">Access denied</text>
+  <text class="sub" x="178" y="656" font-size="12">State: forbidden with safe exit actions</text>
+
+  <!-- MobileBottomTabs + FolderDrawer -->
+  <rect class="panel" x="616" y="526" width="560" height="208" rx="12"/>
+  <text class="title" x="636" y="556" font-size="17">MobileBottomTabs + FolderDrawer</text>
+  <rect class="panel" x="636" y="580" width="520" height="64" rx="10"/>
+  <rect class="accent-soft" x="760" y="592" width="76" height="40" rx="10"/>
+  <text class="text" x="786" y="617" font-size="12" font-weight="700">Files</text>
+  <rect class="panel" x="636" y="650" width="270" height="74" rx="10"/>
+  <text class="sub" x="652" y="686" font-size="12">Drawer open state preview</text>
 </svg>

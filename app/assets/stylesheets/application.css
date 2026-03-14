@@ -211,13 +211,21 @@
 
 .files-tree-item {
   border-radius: var(--radius-sm);
+  color: var(--color-text-primary);
+  cursor: pointer;
   display: block;
   font-size: 13px;
-  padding: var(--space-2) var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  text-decoration: none;
+  transition: background-color var(--motion-fast) var(--ease-standard);
 }
 
 .files-tree-item.depth-1 {
   margin-left: var(--space-4);
+}
+
+.files-tree-item:hover:not(.is-active):not(.is-forbidden) {
+  background: var(--color-surface-muted);
 }
 
 .files-tree-item.is-active {

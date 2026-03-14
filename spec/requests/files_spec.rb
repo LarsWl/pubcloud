@@ -80,6 +80,53 @@ RSpec.describe "Files", type: :request do
     end
   end
 
+  describe "folder tree rendering" do
+    it "renders tree items as links without browser-default styling classes" do
+      Folder.create!(owner: user, name: "Documents")
+
+      sign_in user
+      get files_path
+
+      expect(response.body).to include('class="files-tree-item depth-0"')
+    end
+
+    it "applies is-active class to the current folder tree item" do
+      folder = Folder.create!(owner: user, name: "Photos")
+
+      sign_in user
+      get files_path(folder_id: folder.id)
+
+      expect(response.body).to include("files-tree-item depth-0 is-active")
+    end
+
+    it "applies depth-1 class to child folder tree items when parent is active" do
+      parent = Folder.create!(owner: user, name: "Family")
+      child  = Folder.create!(owner: user, name: "Photos", parent: parent)
+
+      sign_in user
+      get files_path(folder_id: parent.id)
+
+      expect(response.body).to include("files-tree-item depth-1")
+      expect(response.body).to include(child.name)
+    end
+
+    it "wires the sidebar tree with folder-tree Stimulus controller" do
+      sign_in user
+      get files_path
+
+      expect(response.body).to include('data-controller="folder-tree"')
+    end
+
+    it "wires tree list items with folder-tree hover actions" do
+      Folder.create!(owner: user, name: "Work")
+
+      sign_in user
+      get files_path
+
+      expect(response.body).to include('data-action="mouseenter->folder-tree#hoverOn mouseleave->folder-tree#hoverOff"')
+    end
+  end
+
   describe "forbidden folder" do
     it "renders access denied when folder_id belongs to another user" do
       other_folder = Folder.create!(owner: other, name: "Private")

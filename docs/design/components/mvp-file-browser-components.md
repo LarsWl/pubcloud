@@ -20,10 +20,36 @@
 
 - Purpose: in-filesystem hierarchical navigation.
 - Variants: persistent desktop sidebar, collapsible tablet panel, mobile drawer content.
-- States: default, expanded node, collapsed node, selected folder, loading children, forbidden node.
+- States: default, hover, expanded node, collapsed node, selected folder, loading children, forbidden node.
 - Accessibility notes: use tree semantics (`role="tree"`, `role="treeitem"`), support keyboard expand/collapse.
 - Content constraints: show at most 3 nesting levels by default, lazy-load deeper nodes.
 - Related preview path: `lookbook/navigation/folder_sidebar_tree/*`.
+
+### Tree Item Visual States
+
+| State | Background | Text color | Font weight | Condition |
+|---|---|---|---|---|
+| Default | transparent | `--color-text-primary` | regular | base state |
+| Hover | `--color-surface-muted` | `--color-text-primary` | regular | `:hover` + not active + not forbidden |
+| Active / Selected | `--color-accent-soft` | `--color-text-primary` | semibold | `.is-active` class |
+| Forbidden | `#fee2e2` | `--color-feedback-danger` | semibold | `.is-forbidden` class |
+
+### Link normalization (mandatory)
+
+`<a>` elements with `.files-tree-item` must set `color: var(--color-text-primary)` and `text-decoration: none` to prevent browser UA link styles from overriding the design.
+
+### Hover transition
+
+Use `transition: background-color var(--motion-fast) var(--ease-standard)` (120ms). Do not animate color or font-weight.
+
+### Stimulus controller — `folder-tree`
+
+- Attached to `.files-tree` (`data-controller="folder-tree"`).
+- Each `<li>` uses `data-action="mouseenter->folder-tree#hoverOn mouseleave->folder-tree#hoverOff"`.
+- `hoverOn`: adds `.is-hovered` to the `<li>` element for JS-driven extended effects.
+- `hoverOff`: removes `.is-hovered`.
+- Stub: `handleKeydown` wired to `keydown@window` — no-op for now; structure ready for arrow-key tree navigation in a future iteration.
+- CSS remains the visual source of truth; Stimulus enriches the interaction layer.
 
 ## `BreadcrumbPath`
 
