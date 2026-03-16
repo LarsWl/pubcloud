@@ -30,6 +30,12 @@ This directory stores formal UI/UX artifacts for the project.
 - [wireframes/svg-mvp-v1/desktop-upload-form-error.svg](./wireframes/svg-mvp-v1/desktop-upload-form-error.svg) - D-08 desktop upload form error
 - [wireframes/svg-mvp-v1/mobile-upload-form.svg](./wireframes/svg-mvp-v1/mobile-upload-form.svg) - M-04 mobile upload form
 
+## Folder Creation Form Design Package
+
+- [wireframes/folder-creation-wireframes.md](./wireframes/folder-creation-wireframes.md) - frame inventory and token mapping for desktop/mobile
+- [wireframes/folder-creation-desktop.svg](./wireframes/folder-creation-desktop.svg) - desktop frames (default, subfolder context, validation error)
+- [wireframes/folder-creation-mobile.svg](./wireframes/folder-creation-mobile.svg) - mobile frames (default, validation error)
+
 ## Sign-in Page Design Package
 
 - [flows/auth-flow.md](./flows/auth-flow.md) - authentication sign-in / sign-out flow

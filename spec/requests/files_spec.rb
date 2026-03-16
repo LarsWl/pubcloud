@@ -78,6 +78,32 @@ RSpec.describe "Files", type: :request do
 
       expect(response.body).to include("Home / Family / Photos")
     end
+
+    it "shows New folder button at root and depth-1 and depth-2" do
+      level1 = Folder.create!(owner: user, name: "Family")
+      level2 = Folder.create!(owner: user, name: "Photos", parent: level1)
+      sign_in user
+
+      get files_path
+      expect(response.body).to include("New folder")
+
+      get files_path(folder_id: level1.id)
+      expect(response.body).to include("New folder")
+
+      get files_path(folder_id: level2.id)
+      expect(response.body).to include("New folder")
+    end
+
+    it "hides New folder button at depth-3" do
+      level1 = Folder.create!(owner: user, name: "Family")
+      level2 = Folder.create!(owner: user, name: "Photos", parent: level1)
+      level3 = Folder.create!(owner: user, name: "2024",   parent: level2)
+      sign_in user
+
+      get files_path(folder_id: level3.id)
+
+      expect(response.body).not_to include("New folder")
+    end
   end
 
   describe "folder tree rendering" do
@@ -108,6 +134,30 @@ RSpec.describe "Files", type: :request do
 
       expect(response.body).to include("files-tree-item depth-1")
       expect(response.body).to include(child.name)
+    end
+
+    it "applies depth-2 class to grandchild folder tree items when grandchild is active" do
+      root        = Folder.create!(owner: user, name: "Family")
+      child       = Folder.create!(owner: user, name: "Photos", parent: root)
+      grandchild  = Folder.create!(owner: user, name: "2024", parent: child)
+
+      sign_in user
+      get files_path(folder_id: grandchild.id)
+
+      expect(response.body).to include("files-tree-item depth-2")
+      expect(response.body).to include(grandchild.name)
+    end
+
+    it "shows depth-2 items when navigating into a depth-1 folder that has children" do
+      root        = Folder.create!(owner: user, name: "Family")
+      child       = Folder.create!(owner: user, name: "Photos", parent: root)
+      grandchild  = Folder.create!(owner: user, name: "2024", parent: child)
+
+      sign_in user
+      get files_path(folder_id: child.id)
+
+      expect(response.body).to include("files-tree-item depth-2")
+      expect(response.body).to include(grandchild.name)
     end
 
     it "wires the sidebar tree with folder-tree Stimulus controller" do

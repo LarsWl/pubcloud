@@ -21,6 +21,7 @@ This directory captures the initial architectural baseline for the personal clou
 | 2026-03-14-005 | 2026-03-14 | decided | [Activate importmap-rails + stimulus-rails JS pipeline](./2026-03-14-005-stimulus-js-pipeline-activation.md) |
 | 2026-03-14-006 | 2026-03-14 | decided | [File download and upload: MVC approach and serving strategy](./2026-03-14-006-file-download-and-upload-mvc.md) |
 | 2026-03-15-001 | 2026-03-15 | decided | [Caddy as reverse proxy product](./2026-03-15-001-caddy-as-reverse-proxy-product.md) |
+| 2026-03-17-001 | 2026-03-17 | decided | [Folder creation form: full-page form approach](./2026-03-17-001-folder-creation-form-design.md) |
 
 ## Notes
 

@@ -224,6 +224,10 @@
   margin-left: var(--space-4);
 }
 
+.files-tree-item.depth-2 {
+  margin-left: calc(var(--space-4) * 2);
+}
+
 .files-tree-item:hover:not(.is-active):not(.is-forbidden) {
   background: var(--color-surface-muted);
 }

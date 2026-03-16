@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" font-family="'Nunito','Noto Sans',sans-serif">
+  <defs>
+    <style>
+      text { font-family: 'Nunito','Noto Sans',sans-serif; }
+      .label-frame { font-size: 11px; fill: #52607a; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+      .frame-title { font-size: 13px; fill: #1f2937; font-weight: 700; }
+    </style>
+  </defs>
+
+  <!-- ============================================================ -->
+  <!-- Frame FC-D-01: Default — root context                        -->
+  <!-- ============================================================ -->
+  <g transform="translate(20,20)">
+    <!-- Frame label -->
+    <text x="0" y="12" class="label-frame">FC-D-01 · Desktop — default (root)</text>
+
+    <!-- App shell 420×320 -->
+    <rect x="0" y="20" width="420" height="320" rx="6" fill="#f5f7fb" stroke="#d8e0ec" stroke-width="1"/>
+
+    <!-- Top app bar -->
+    <rect x="0" y="20" width="420" height="40" rx="6" fill="#ffffff" stroke="#d8e0ec" stroke-width="1"/>
+    <rect x="0" y="46" width="420" height="14" fill="#ffffff"/>
+    <!-- Brand -->
+    <text x="14" y="45" font-size="13" font-weight="700" fill="#1f2937">PubCloud</text>
+    <!-- Nav links -->
+    <text x="110" y="45" font-size="11" fill="#52607a">Dashboard</text>
+    <text x="175" y="45" font-size="11" fill="#2563eb" font-weight="600">Files</text>
+    <text x="213" y="45" font-size="11" fill="#52607a">Shared</text>
+    <text x="255" y="45" font-size="11" fill="#52607a">Admin</text>
+    <!-- Session -->
+    <text x="305" y="45" font-size="10" fill="#52607a">signed in as user@example.com</text>
+
+    <!-- Content area -->
+    <rect x="0" y="60" width="420" height="280" rx="0" fill="#f5f7fb"/>
+
+    <!-- Centered form panel -->
+    <rect x="60" y="80" width="300" height="220" rx="10" fill="#ffffff" stroke="#d8e0ec" stroke-width="1"/>
+
+    <!-- Panel header -->
+    <!-- Breadcrumb -->
+    <text x="75" y="102" font-size="10" fill="#52607a">
+      <tspan>Files</tspan>
+      <tspan fill="#b9c6da"> / </tspan>
+      <tspan fill="#52607a">New folder</tspan>
+    </text>
+    <!-- H1 -->
+    <text x="75" y="122" font-size="16" font-weight="700" fill="#1f2937">New folder</text>
+
+    <!-- Divider -->
+    <line x1="75" y1="130" x2="345" y2="130" stroke="#d8e0ec" stroke-width="1"/>
+
+    <!-- Name field -->
+    <text x="75" y="148" font-size="10" fill="#52607a">Folder name</text>
+    <rect x="75" y="154" width="270" height="28" rx="6" fill="#ffffff" stroke="#d8e0ec" stroke-width="1.5"/>
+    <text x="83" y="172" font-size="10" fill="#b9c6da">Enter a name…</text>
+
+    <!-- Action buttons -->
+    <rect x="75" y="198" width="110" height="28" rx="6" fill="#2563eb"/>
+    <text x="130" y="216" font-size="10" fill="#ffffff" text-anchor="middle" font-weight="600">Create folder</text>
+
+    <rect x="197" y="198" width="80" height="28" rx="6" fill="#eef2f8"/>
+    <text x="237" y="216" font-size="10" fill="#52607a" text-anchor="middle">Cancel</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- Frame FC-D-02: Default — inside subfolder context            -->
+  <!-- ============================================================ -->
+  <g transform="translate(480,20)">
+    <text x="0" y="12" class="label-frame">FC-D-02 · Desktop — in subfolder (Photos)</text>
+
+    <rect x="0" y="20" width="420" height="320" rx="6" fill="#f5f7fb" stroke="#d8e0ec" stroke-width="1"/>
+
+    <!-- Top bar -->
+    <rect x="0" y="20" width="420" height="40" rx="6" fill="#ffffff" stroke="#d8e0ec" stroke-width="1"/>
+    <rect x="0" y="46" width="420" height="14" fill="#ffffff"/>
+    <text x="14" y="45" font-size="13" font-weight="700" fill="#1f2937">PubCloud</text>
+    <text x="110" y="45" font-size="11" fill="#52607a">Dashboard</text>
+    <text x="175" y="45" font-size="11" fill="#2563eb" font-weight="600">Files</text>
+    <text x="213" y="45" font-size="11" fill="#52607a">Shared</text>
+    <text x="255" y="45" font-size="11" fill="#52607a">Admin</text>
+    <text x="305" y="45" font-size="10" fill="#52607a">signed in as user@example.com</text>
+
+    <rect x="0" y="60" width="420" height="280" rx="0" fill="#f5f7fb"/>
+
+    <rect x="60" y="80" width="300" height="220" rx="10" fill="#ffffff" stroke="#d8e0ec" stroke-width="1"/>
+
+    <!-- Breadcrumb with parent folder -->
+    <text x="75" y="102" font-size="10" fill="#52607a">
+      <tspan>Files</tspan>
+      <tspan fill="#b9c6da"> / </tspan>
+      <tspan fill="#2563eb">Photos</tspan>
+      <tspan fill="#b9c6da"> / </tspan>
+      <tspan fill="#52607a">New folder</tspan>
+    </text>
+    <text x="75" y="122" font-size="16" font-weight="700" fill="#1f2937">New folder</text>
+
+    <line x1="75" y1="130" x2="345" y2="130" stroke="#d8e0ec" stroke-width="1"/>
+
+    <text x="75" y="148" font-size="10" fill="#52607a">Folder name</text>
+    <rect x="75" y="154" width="270" height="28" rx="6" fill="#ffffff" stroke="#d8e0ec" stroke-width="1.5"/>
+    <text x="83" y="172" font-size="10" fill="#b9c6da">Enter a name…</text>
+
+    <rect x="75" y="198" width="110" height="28" rx="6" fill="#2563eb"/>
+    <text x="130" y="216" font-size="10" fill="#ffffff" text-anchor="middle" font-weight="600">Create folder</text>
+
+    <rect x="197" y="198" width="80" height="28" rx="6" fill="#eef2f8"/>
+    <text x="237" y="216" font-size="10" fill="#52607a" text-anchor="middle">Cancel</text>
+
+    <!-- Parent_id hidden field annotation -->
+    <rect x="75" y="236" width="270" height="18" rx="4" fill="#f5f7fb" stroke="#d8e0ec" stroke-width="1" stroke-dasharray="3,2"/>
+    <text x="210" y="248" font-size="9" fill="#b9c6da" text-anchor="middle">hidden: parent_id = Photos.id</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- Frame FC-D-03: Validation error state                        -->
+  <!-- ============================================================ -->
+  <g transform="translate(940,20)">
+    <text x="0" y="12" class="label-frame">FC-D-03 · Desktop — validation error</text>
+
+    <rect x="0" y="20" width="420" height="320" rx="6" fill="#f5f7fb" stroke="#d8e0ec" stroke-width="1"/>
+
+    <!-- Top bar -->
+    <rect x="0" y="20" width="420" height="40" rx="6" fill="#ffffff" stroke="#d8e0ec" stroke-width="1"/>
+    <rect x="0" y="46" width="420" height="14" fill="#ffffff"/>
+    <text x="14" y="45" font-size="13" font-weight="700" fill="#1f2937">PubCloud</text>
+    <text x="110" y="45" font-size="11" fill="#52607a">Dashboard</text>
+    <text x="175" y="45" font-size="11" fill="#2563eb" font-weight="600">Files</text>
+    <text x="213" y="45" font-size="11" fill="#52607a">Shared</text>
+    <text x="255" y="45" font-size="11" fill="#52607a">Admin</text>
+    <text x="305" y="45" font-size="10" fill="#52607a">signed in as user@example.com</text>
+
+    <rect x="0" y="60" width="420" height="280" rx="0" fill="#f5f7fb"/>
+
+    <rect x="60" y="72" width="300" height="248" rx="10" fill="#ffffff" stroke="#d8e0ec" stroke-width="1"/>
+
+    <!-- Breadcrumb -->
+    <text x="75" y="94" font-size="10" fill="#52607a">
+      <tspan>Files</tspan>
+      <tspan fill="#b9c6da"> / </tspan>
+      <tspan fill="#52607a">New folder</tspan>
+    </text>
+    <text x="75" y="114" font-size="16" font-weight="700" fill="#1f2937">New folder</text>
+
+    <line x1="75" y1="122" x2="345" y2="122" stroke="#d8e0ec" stroke-width="1"/>
+
+    <!-- Error banner -->
+    <rect x="75" y="130" width="270" height="30" rx="6" fill="#fee2e2" stroke="#fca5a5" stroke-width="1"/>
+    <!-- Error icon dot -->
+    <circle cx="88" cy="145" r="5" fill="#b91c1c"/>
+    <text x="88" y="148" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="700">!</text>
+    <text x="98" y="148" font-size="10" fill="#b91c1c">Name can't be blank</text>
+
+    <!-- Name field — error state -->
+    <text x="75" y="178" font-size="10" fill="#52607a">Folder name</text>
+    <rect x="75" y="184" width="270" height="28" rx="6" fill="#fff5f5" stroke="#b91c1c" stroke-width="1.5"/>
+    <text x="83" y="202" font-size="10" fill="#b91c1c">  </text>
+
+    <rect x="75" y="228" width="110" height="28" rx="6" fill="#2563eb"/>
+    <text x="130" y="246" font-size="10" fill="#ffffff" text-anchor="middle" font-weight="600">Create folder</text>
+
+    <rect x="197" y="228" width="80" height="28" rx="6" fill="#eef2f8"/>
+    <text x="237" y="246" font-size="10" fill="#52607a" text-anchor="middle">Cancel</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- Legend / Token key                                           -->
+  <!-- ============================================================ -->
+  <g transform="translate(20,400)">
+    <text x="0" y="12" class="label-frame">Token Reference</text>
+
+    <!-- Color swatches -->
+    <rect x="0" y="20" width="16" height="16" rx="3" fill="#2563eb"/>
+    <text x="20" y="32" font-size="10" fill="#52607a">--color-accent-primary (primary button, active breadcrumb link)</text>
+
+    <rect x="0" y="42" width="16" height="16" rx="3" fill="#eef2f8"/>
+    <text x="20" y="54" font-size="10" fill="#52607a">--color-surface-muted (cancel button background)</text>
+
+    <rect x="0" y="64" width="16" height="16" rx="3" fill="#fee2e2" stroke="#fca5a5" stroke-width="1"/>
+    <text x="20" y="76" font-size="10" fill="#52607a">error banner background (#fee2e2)</text>
+
+    <rect x="0" y="86" width="16" height="16" rx="3" fill="#b91c1c"/>
+    <text x="20" y="98" font-size="10" fill="#52607a">--color-feedback-danger (error text, error input border)</text>
+
+    <rect x="0" y="108" width="16" height="16" rx="3" fill="#ffffff" stroke="#d8e0ec" stroke-width="1"/>
+    <text x="20" y="120" font-size="10" fill="#52607a">--color-surface-panel (form panel background)</text>
+
+    <rect x="0" y="130" width="16" height="16" rx="3" fill="#f5f7fb" stroke="#d8e0ec" stroke-width="1"/>
+    <text x="20" y="142" font-size="10" fill="#52607a">--color-surface-app (page background)</text>
+
+    <!-- Notes -->
+    <text x="0" y="170" font-size="10" fill="#52607a">Layout classes reused from upload form:</text>
+    <text x="0" y="184" font-size="10" fill="#1f2937">.files-upload-layout  .files-upload-panel  .files-upload-header  .files-upload-field  .files-upload-actions</text>
+    <text x="0" y="198" font-size="10" fill="#1f2937">.files-upload-errors  .files-button  .files-button-primary  .files-button-muted</text>
+  </g>
+</svg>
