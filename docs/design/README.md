@@ -20,6 +20,12 @@ This directory stores formal UI/UX artifacts for the project.
 - [tokens/mvp-file-browser-tokens.md](./tokens/mvp-file-browser-tokens.md) - semantic visual tokens for the MVP file browser
 - [components/mvp-file-browser-components.md](./components/mvp-file-browser-components.md) - implementation-ready behavior specs for core UI components
 
+## Folder Creation Form Design Package
+
+- [wireframes/folder-creation-wireframes.md](./wireframes/folder-creation-wireframes.md) - frame inventory and token mapping for desktop/mobile
+- [wireframes/folder-creation-desktop.svg](./wireframes/folder-creation-desktop.svg) - desktop frames (default, subfolder context, validation error)
+- [wireframes/folder-creation-mobile.svg](./wireframes/folder-creation-mobile.svg) - mobile frames (default, validation error)
+
 ## Sign-in Page Design Package
 
 - [flows/auth-flow.md](./flows/auth-flow.md) - authentication sign-in / sign-out flow

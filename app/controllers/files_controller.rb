@@ -100,13 +100,23 @@ class FilesController < ApplicationController
     home_node       = { label: "Home", depth: 0, active: current_folder.nil?, id: nil }
 
     folder_nodes = root_folders.flat_map do |root|
-      is_active = current_folder&.id == root.id
-      nodes     = [ { label: root.name, depth: 0, active: is_active, id: root.id } ]
+      is_root_active = current_folder&.id == root.id
+      nodes          = [ { label: root.name, depth: 0, active: is_root_active, id: root.id } ]
 
-      if is_active || active_path_ids.include?(root.id)
+      if is_root_active || active_path_ids.include?(root.id)
         children = Folder.active.owned_by(current_user).in_folder(root.id).order(:name)
-        nodes += children.map do |child|
-          { label: child.name, depth: 1, active: current_folder&.id == child.id, id: child.id }
+        nodes += children.flat_map do |child|
+          is_child_active = current_folder&.id == child.id
+          child_nodes     = [ { label: child.name, depth: 1, active: is_child_active, id: child.id } ]
+
+          if is_child_active || active_path_ids.include?(child.id)
+            grandchildren = Folder.active.owned_by(current_user).in_folder(child.id).order(:name)
+            child_nodes += grandchildren.map do |grandchild|
+              { label: grandchild.name, depth: 2, active: current_folder&.id == grandchild.id, id: grandchild.id }
+            end
+          end
+
+          child_nodes
         end
       end
       nodes

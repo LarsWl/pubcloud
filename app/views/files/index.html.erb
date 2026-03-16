@@ -60,7 +60,10 @@
           <h1><%= @breadcrumbs.last %></h1>
           <label for="files-mobile-drawer-toggle" class="files-mobile-folder-button">Folders</label>
           <div class="files-content-actions">
-            <button type="button" class="files-button files-button-muted" disabled>New folder</button>
+            <% unless @current_folder&.parent&.parent.present? %>
+              <%= link_to "New folder", new_folder_path(parent_id: @current_folder&.id),
+                    class: "files-button files-button-muted" %>
+            <% end %>
             <%= link_to "Upload", new_file_path(folder_id: @current_folder&.id),
                   class: "files-button files-button-primary" %>
           </div>

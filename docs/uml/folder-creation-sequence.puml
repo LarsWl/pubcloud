@@ -1,0 +1,74 @@
+'
+' Scope: folder creation request lifecycle through FoldersController
+'        (authentication, parent resolution, policy, save, redirect paths)
+'
+@startuml
+title Folder Creation — Request Lifecycle
+
+actor       User       as U
+participant Browser    as B
+participant "FoldersController\n#new / #create" as FC
+participant "FolderPolicy\n#new? / #create?" as FP
+participant "Folder\n(model)" as F
+database    Database   as DB
+participant "FilesController\n#index" as FIC
+
+== GET /folders/new ==
+
+U  -> B  : click "New folder"
+B  -> FC : GET /folders/new(?parent_id=)
+FC -> FC : authenticate_user!
+FC -> FP : authorize Folder.new, :new?
+FP --> FC : allowed
+FC --> B  : 200 — render folders/new
+
+== POST /folders (success, root) ==
+
+U  -> B  : submit name, parent_id=""
+B  -> FC : POST /folders {name, parent_id:""}
+FC -> FC : authenticate_user!
+FC -> FC : resolve_parent(nil) → nil
+FC -> FP : authorize Folder.new, :create?
+FP --> FC : allowed
+FC -> F  : Folder.new(name:, owner: current_user, parent: nil)
+F  -> DB : INSERT INTO folders
+DB --> F  : saved (id)
+FC --> B  : 302 → /files?folder_id=<id>
+B  -> FIC : GET /files?folder_id=<id>
+FIC --> B : 200 — render folder contents
+
+== POST /folders (success, in subfolder) ==
+
+U  -> B  : submit name, parent_id=<id>
+B  -> FC : POST /folders {name, parent_id:<id>}
+FC -> FC : authenticate_user!
+FC -> FC : resolve_parent(<id>)
+FC -> DB : SELECT * FROM folders WHERE id=<id>\nAND owner_id=current_user.id\nAND deleted_at IS NULL
+DB --> FC : Folder record
+FC -> FP : authorize Folder.new, :create?
+FP --> FC : allowed
+FC -> F  : Folder.new(name:, owner: current_user, parent: parent)
+F  -> DB : INSERT INTO folders
+DB --> F  : saved (id)
+FC --> B  : 302 → /files?folder_id=<new_id>
+
+== POST /folders (parent not owned / not found) ==
+
+U  -> B  : submit with parent_id=<foreign_id>
+B  -> FC : POST /folders {name, parent_id:<foreign_id>}
+FC -> FC : resolve_parent(<foreign_id>)
+FC -> DB : SELECT ... WHERE id=<foreign_id> AND owner_id=current_user.id
+DB --> FC : nil
+FC --> B  : 302 → /files (alert: "Folder not found.")
+
+== POST /folders (validation error) ==
+
+U  -> B  : submit with empty name
+B  -> FC : POST /folders {name:"", parent_id:""}
+FC -> F  : Folder.new(name:"", ...)
+FC -> DB : save attempt
+DB --> F  : validation failure
+F  --> FC : errors[:name] = ["can't be blank"]
+FC --> B  : 422 — re-render folders/new (with errors)
+
+@enduml

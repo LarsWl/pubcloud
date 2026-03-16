@@ -224,6 +224,10 @@
   margin-left: var(--space-4);
 }
 
+.files-tree-item.depth-2 {
+  margin-left: calc(var(--space-4) * 2);
+}
+
 .files-tree-item:hover:not(.is-active):not(.is-forbidden) {
   background: var(--color-surface-muted);
 }
@@ -279,13 +283,18 @@
 }
 
 .files-button {
+  align-items: center;
   border: 0;
   border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
   font-family: inherit;
   font-size: 13px;
   font-weight: var(--font-weight-semibold);
+  justify-content: center;
   min-height: 36px;
   padding: 0 var(--space-4);
+  text-decoration: none;
 }
 
 .files-button:disabled {
