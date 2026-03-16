@@ -6,7 +6,7 @@
     # acme_ca https://acme-staging-v02.api.letsencrypt.org/directory
 }
 
-cloud.{$DOMAIN} {
+{$DOMAIN} {
     # Allow unlimited request body size so Active Storage uploads are not
     # rejected at the proxy layer. Size enforcement is done by Rails itself.
     request_body {
